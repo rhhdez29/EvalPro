@@ -18,7 +18,7 @@ import { ModalState } from '../../../../core/models/ModalState';
 
 @Component({
   selector: 'app-auth-login',
-  imports: [LucideAngularModule, FormsModule,CommonModule,RouterLink, ReactiveFormsModule, LoadingModalComponent],
+  imports: [LucideAngularModule, FormsModule, CommonModule, RouterLink, ReactiveFormsModule, LoadingModalComponent],
   templateUrl: './auth-login.component.html',
 })
 export class AuthLoginComponent {
@@ -29,7 +29,7 @@ export class AuthLoginComponent {
   private fb = inject(FormBuilder);
   formUtils = inject(FormUtilsService);
 
-  modalState = signal<ModalState>({status: 'oculto', title: '', subtitle: ''});
+  modalState = signal<ModalState>({ status: 'oculto', title: '', subtitle: '' });
 
   // --- ICONS ---
   readonly icons = {
@@ -38,7 +38,7 @@ export class AuthLoginComponent {
   };
 
   formUser: FormGroup = this.fb.group({
-    username: ['', [Validators.required, this.formUtils.institutionalEmailValidator()]],
+    username: ['', [Validators.required, /*this.formUtils.institutionalEmailValidator()*/]],
     password: ['', [Validators.required]]
   })
 
@@ -50,25 +50,25 @@ export class AuthLoginComponent {
 
   login() {
 
-    if(this.formUser.invalid){
+    if (this.formUser.invalid) {
       this.formUser.markAllAsTouched();
       return;
     }
 
     const userData = this.formUser.getRawValue();
 
-    this.modalState.set({status: 'cargando', title: 'Cargando', subtitle: 'Estamos procesando tu solicitud...'});
+    this.modalState.set({ status: 'cargando', title: 'Cargando', subtitle: 'Estamos procesando tu solicitud...' });
 
     this.facadeService.login(userData.username, userData.password).subscribe({
       next: (response) => {
 
-        this.modalState.set({status: 'exito', title: '¡Inicio de sesion exitoso!', subtitle: 'Espere un momento...'});
+        this.modalState.set({ status: 'exito', title: '¡Inicio de sesion exitoso!', subtitle: 'Espere un momento...' });
 
         let userData: UserLoginData;
 
         console.log(response);
 
-        if(response.roles[0]==='maestro'){
+        if (response.roles[0] === 'maestro') {
           console.log('soy maestro')
           userData = {
             id: response.id,
@@ -80,7 +80,7 @@ export class AuthLoginComponent {
             faculty: response.faculty
           }
 
-        }else{
+        } else {
           userData = {
             id: response.id,
             email: response.email,
@@ -100,12 +100,12 @@ export class AuthLoginComponent {
         this.facadeService.saveUserData(userData, response.token);
 
         setTimeout(() => {
-          this.modalState.set({status: 'oculto', title: '', subtitle: ''});
-          if(response.roles[0]==='administrador'){
+          this.modalState.set({ status: 'oculto', title: '', subtitle: '' });
+          if (response.roles[0] === 'administrador') {
             this.router.navigate(['home/admin/validation']);
-          }else if(response.roles[0]==='maestro'){
+          } else if (response.roles[0] === 'maestro') {
             this.router.navigate(['home/teacher/subjects']);
-          }else{
+          } else {
             this.router.navigate(['home/student/classes']);
           }
         }, 3000);

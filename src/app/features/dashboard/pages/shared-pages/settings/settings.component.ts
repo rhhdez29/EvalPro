@@ -1,6 +1,8 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { finalize } from 'rxjs';
 import {
   LucideAngularModule,
   User,
@@ -16,6 +18,7 @@ import {
   Moon,
   Globe,
   CheckCircle,
+  AlertCircle,
   IdCard
 } from 'lucide-angular';
 
@@ -23,6 +26,7 @@ import { FacadeService } from '../../../../../core/services/facade.service';
 import { FormUtilsService } from '../../../../../shared/utils/form-utils.service';
 import { LoadingModalComponent } from '../../../../../shared/components/loading-modal/loading-modal.component';
 import { ThemeService } from '../../../../../core/services/theme.service';
+import { AuthService, ChangePasswordPayload } from '../../../../auth/services/auth.service';
 
 @Component({
   selector: 'app-settings',
@@ -35,11 +39,14 @@ import { ThemeService } from '../../../../../core/services/theme.service';
   ],
   templateUrl: './settings.component.html'
 })
-export class SettingsComponent {
+export class SettingsComponent implements OnDestroy {
   private facadeService = inject(FacadeService);
+  private authService = inject(AuthService);
   private themeService = inject(ThemeService);
   private fb = inject(FormBuilder);
   public formUtils = inject(FormUtilsService);
+
+  private modalTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
   // Iconos
   readonly icons = {
@@ -56,6 +63,7 @@ export class SettingsComponent {
     Moon,
     Globe,
     CheckCircle,
+    AlertCircle,
     IdCard
   };
 
@@ -130,15 +138,23 @@ export class SettingsComponent {
     return newPass === confirmPass ? null : { passwordMismatch: true };
   }
 
+  // Validador para evitar que la nueva contraseña sea igual a la actual
+  private differentPasswordValidator(control: AbstractControl): ValidationErrors | null {
+    const currentPass = control.get('currentPassword')?.value;
+    const newPass = control.get('newPassword')?.value;
+    if (!currentPass || !newPass) return null;
+    return currentPass !== newPass ? null : { sameAsCurrentPassword: true };
+  }
+
   // Formulario reactivo para Cambio de Contraseña
   passwordForm: FormGroup = this.fb.group(
     {
-      currentPassword: ['', [Validators.required, Validators.minLength(6)]],
-      newPassword: ['', [Validators.required, Validators.minLength(6)]],
-      confirmPassword: ['', [Validators.required, Validators.minLength(6)]]
+      currentPassword: ['', [Validators.required]],
+      newPassword: ['', [Validators.required, Validators.minLength(8)]],
+      confirmPassword: ['', [Validators.required, Validators.minLength(8)]]
     },
     {
-      validators: [this.passwordsMatchValidator]
+      validators: [this.passwordsMatchValidator, this.differentPasswordValidator]
     }
   );
 
@@ -151,33 +167,164 @@ export class SettingsComponent {
     );
   }
 
+  get isNewPasswordSameAsCurrent(): boolean {
+    const newPassCtrl = this.passwordForm.get('newPassword');
+    return !!(
+      this.passwordForm.hasError('sameAsCurrentPassword') &&
+      newPassCtrl?.touched &&
+      newPassCtrl?.value
+    );
+  }
+
+  // Estado y feedback de cambio de contraseña
+  isChangingPassword = signal(false);
+  passwordErrorMessages = signal<string[]>([]);
+  passwordSuccessMessage = signal<string>('');
+
   // Modal feedback
   modalStatus = signal<'oculto' | 'cargando' | 'exito' | 'error'>('oculto');
   modalMessage1 = signal<string>('');
   modalMessage2 = signal<string>('');
 
+  ngOnDestroy(): void {
+    if (this.modalTimeoutId) {
+      clearTimeout(this.modalTimeoutId);
+      this.modalTimeoutId = null;
+    }
+  }
+
   onPasswordSubmit() {
+    if (this.isChangingPassword()) {
+      return;
+    }
+
+    this.passwordErrorMessages.set([]);
+    this.passwordSuccessMessage.set('');
+
     if (this.passwordForm.invalid) {
       this.passwordForm.markAllAsTouched();
       return;
     }
 
+    const { currentPassword, newPassword, confirmPassword } = this.passwordForm.getRawValue();
+    const payload: ChangePasswordPayload = {
+      current_password: currentPassword,
+      new_password: newPassword,
+      confirm_password: confirmPassword
+    };
+
+    this.isChangingPassword.set(true);
     this.modalStatus.set('cargando');
     this.modalMessage1.set('Actualizando contraseña...');
     this.modalMessage2.set('Por favor espera un momento');
 
-    setTimeout(() => {
-      this.modalStatus.set('exito');
-      this.modalMessage1.set('¡Contraseña actualizada!');
-      this.modalMessage2.set('Tu contraseña se ha cambiado exitosamente.');
+    this.authService
+      .changePassword(payload)
+      .pipe(finalize(() => this.isChangingPassword.set(false)))
+      .subscribe({
+        next: (response) => {
+          if (response.token) {
+            this.facadeService.updateToken(response.token);
+          }
 
-      setTimeout(() => {
-        this.modalStatus.set('oculto');
-        this.modalMessage1.set('');
-        this.modalMessage2.set('');
-        this.passwordForm.reset();
-      }, 1500);
-    }, 800);
+          this.passwordForm.reset();
+          this.showCurrentPassword.set(false);
+          this.showNewPassword.set(false);
+          this.showConfirmPassword.set(false);
+          this.passwordErrorMessages.set([]);
+
+          const successMsg = response.message || 'Tu contraseña se ha cambiado exitosamente.';
+          this.passwordSuccessMessage.set(successMsg);
+
+          this.modalStatus.set('exito');
+          this.modalMessage1.set('¡Contraseña actualizada!');
+          this.modalMessage2.set(successMsg);
+
+          if (this.modalTimeoutId) {
+            clearTimeout(this.modalTimeoutId);
+          }
+          this.modalTimeoutId = setTimeout(() => {
+            this.modalStatus.set('oculto');
+            this.modalMessage1.set('');
+            this.modalMessage2.set('');
+            this.modalTimeoutId = null;
+          }, 1500);
+        },
+        error: (err: HttpErrorResponse) => {
+          this.modalStatus.set('oculto');
+          this.modalMessage1.set('');
+          this.modalMessage2.set('');
+          this.passwordErrorMessages.set(this.extractPasswordErrors(err));
+        }
+      });
+  }
+
+  private extractPasswordErrors(err: HttpErrorResponse): string[] {
+    if (err.status === 0) {
+      return ['No se pudo conectar con el servidor. Verifica tu conexión e inténtalo de nuevo.'];
+    }
+
+    const body = err.error;
+
+    if (err.status === 401) {
+      return [
+        body?.detail ||
+          body?.error ||
+          'Tu sesión ha expirado o no es válida. Inicia sesión nuevamente.'
+      ];
+    }
+
+    if (err.status === 403) {
+      return [body?.detail || body?.error || 'No tienes permiso para realizar esta acción.'];
+    }
+
+    const messages: string[] = [];
+    const pushMessage = (value: unknown) => {
+      if (typeof value === 'string' && value.trim()) {
+        const clean = value.trim();
+        if (!messages.includes(clean)) {
+          messages.push(clean);
+        }
+      } else if (Array.isArray(value)) {
+        for (const item of value) {
+          pushMessage(item);
+        }
+      }
+    };
+
+    if (body && typeof body === 'object') {
+      if (body.errors && typeof body.errors === 'object') {
+        for (const fieldErrors of Object.values(body.errors)) {
+          pushMessage(fieldErrors);
+        }
+      }
+
+      if (messages.length === 0) {
+        const knownFields = [
+          'current_password',
+          'new_password',
+          'confirm_password',
+          'non_field_errors'
+        ];
+        for (const field of knownFields) {
+          if (field in body) {
+            pushMessage(body[field]);
+          }
+        }
+      }
+
+      if (messages.length === 0) {
+        pushMessage(body.error);
+        pushMessage(body.detail);
+        pushMessage(body.message);
+      }
+    }
+
+    if (messages.length === 0) {
+      return ['Ocurrió un error inesperado al actualizar la contraseña. Inténtalo de nuevo.'];
+    }
+
+    return messages;
   }
 
   // Tarjeta 3: Pantalla / Apariencia (conectada a ThemeService)

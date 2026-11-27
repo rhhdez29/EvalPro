@@ -107,6 +107,12 @@ export class FacadeService {
     this.currentUser.set(userData);
   }
 
+  updateToken(token: string): void {
+    if (isPlatformBrowser(this.platformId) && token) {
+      this.cookieService.set(this.TOKEN_COOKIE_NAME, token, 1, '/');
+    }
+  }
+
   destroyUser(){
     if(isPlatformBrowser(this.platformId)){
       this.cookieService.deleteAll('/');

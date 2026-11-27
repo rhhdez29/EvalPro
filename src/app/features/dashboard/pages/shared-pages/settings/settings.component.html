@@ -80,6 +80,39 @@
     </div>
 
     <form [formGroup]="passwordForm" (ngSubmit)="onPasswordSubmit()" class="pt-6 space-y-5">
+      <!-- Banner de errores del servidor -->
+      @if (passwordErrorMessages().length > 0) {
+        <div
+          role="alert"
+          class="flex items-start gap-3 p-4 rounded-lg border bg-red-50 border-red-200 text-red-700 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300 text-sm"
+        >
+          <lucide-icon [img]="icons.AlertCircle" class="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5"></lucide-icon>
+          <div class="space-y-1">
+            @if (passwordErrorMessages().length === 1) {
+              <p class="font-medium">{{ passwordErrorMessages()[0] }}</p>
+            } @else {
+              <p class="font-semibold">No se pudo actualizar la contraseña:</p>
+              <ul class="list-disc list-inside space-y-0.5">
+                @for (msg of passwordErrorMessages(); track msg) {
+                  <li>{{ msg }}</li>
+                }
+              </ul>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Banner de éxito inline -->
+      @if (passwordSuccessMessage()) {
+        <div
+          role="status"
+          class="flex items-center gap-3 p-4 rounded-lg border bg-green-50 border-green-200 text-green-700 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300 text-sm"
+        >
+          <lucide-icon [img]="icons.CheckCircle" class="w-5 h-5 text-green-600 dark:text-green-400 shrink-0"></lucide-icon>
+          <p class="font-medium">{{ passwordSuccessMessage() }}</p>
+        </div>
+      }
+
       <!-- Contraseña Actual -->
       <div class="space-y-1.5">
         <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Contraseña Actual</label>
@@ -88,9 +121,10 @@
           <input
             [type]="showCurrentPassword() ? 'text' : 'password'"
             formControlName="currentPassword"
+            autocomplete="current-password"
             placeholder="••••••••"
             class="w-full pl-10 pr-11 py-2.5 sm:py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white dark:placeholder-gray-400 rounded-lg text-sm sm:text-base outline-none transition focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-            [class.border-red-500]="formUtils.isValidField(passwordForm, 'currentPassword')"
+            [ngClass]="{ 'border-red-500 dark:border-red-500': formUtils.isValidField(passwordForm, 'currentPassword') }"
           />
           <button
             type="button"
@@ -101,7 +135,7 @@
           </button>
         </div>
         @if (formUtils.isValidField(passwordForm, 'currentPassword')) {
-          <p class="text-xs text-red-500 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
+          <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
             {{ formUtils.getFieldError(passwordForm, 'currentPassword') }}
           </p>
         }
@@ -117,9 +151,10 @@
             <input
               [type]="showNewPassword() ? 'text' : 'password'"
               formControlName="newPassword"
+              autocomplete="new-password"
               placeholder="••••••••"
               class="w-full pl-10 pr-11 py-2.5 sm:py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white dark:placeholder-gray-400 rounded-lg text-sm sm:text-base outline-none transition focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-              [class.border-red-500]="formUtils.isValidField(passwordForm, 'newPassword')"
+              [ngClass]="{ 'border-red-500 dark:border-red-500': formUtils.isValidField(passwordForm, 'newPassword') || isNewPasswordSameAsCurrent }"
             />
             <button
               type="button"
@@ -130,8 +165,12 @@
             </button>
           </div>
           @if (formUtils.isValidField(passwordForm, 'newPassword')) {
-            <p class="text-xs text-red-500 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
+            <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
               {{ formUtils.getFieldError(passwordForm, 'newPassword') }}
+            </p>
+          } @else if (isNewPasswordSameAsCurrent) {
+            <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
+              La nueva contraseña debe ser diferente a la contraseña actual.
             </p>
           }
         </div>
@@ -144,9 +183,10 @@
             <input
               [type]="showConfirmPassword() ? 'text' : 'password'"
               formControlName="confirmPassword"
+              autocomplete="new-password"
               placeholder="••••••••"
               class="w-full pl-10 pr-11 py-2.5 sm:py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white dark:placeholder-gray-400 rounded-lg text-sm sm:text-base outline-none transition focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-              [class.border-red-500]="formUtils.isValidField(passwordForm, 'confirmPassword') || isConfirmPasswordMismatch"
+              [ngClass]="{ 'border-red-500 dark:border-red-500': formUtils.isValidField(passwordForm, 'confirmPassword') || isConfirmPasswordMismatch }"
             />
             <button
               type="button"
@@ -157,11 +197,11 @@
             </button>
           </div>
           @if (formUtils.isValidField(passwordForm, 'confirmPassword')) {
-            <p class="text-xs text-red-500 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
+            <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
               {{ formUtils.getFieldError(passwordForm, 'confirmPassword') }}
             </p>
           } @else if (isConfirmPasswordMismatch) {
-            <p class="text-xs text-red-500 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
+            <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
               Las contraseñas no coinciden.
             </p>
           }
@@ -172,10 +212,15 @@
       <div class="flex justify-end pt-2">
         <button
           type="submit"
-          class="flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors font-medium text-sm sm:text-base cursor-pointer shadow-sm hover:shadow"
+          [disabled]="isChangingPassword()"
+          class="flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 bg-yellow-600 dark:bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 dark:hover:bg-yellow-500 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-yellow-600 dark:disabled:hover:bg-yellow-600 transition-colors font-medium text-sm sm:text-base cursor-pointer shadow-sm hover:shadow"
         >
           <lucide-icon [img]="icons.Save" class="w-4 h-4"></lucide-icon>
-          Actualizar Contraseña
+          @if (isChangingPassword()) {
+            <span>Actualizando...</span>
+          } @else {
+            <span>Actualizar Contraseña</span>
+          }
         </button>
       </div>
     </form>

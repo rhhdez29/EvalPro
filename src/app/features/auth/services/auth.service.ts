@@ -18,6 +18,17 @@ export interface AuthResponse {
   [key: string]: any;
 }
 
+export interface ChangePasswordPayload {
+  current_password: string;
+  new_password: string;
+  confirm_password: string;
+}
+
+export interface ChangePasswordResponse {
+  message: string;
+  token?: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -31,5 +42,9 @@ export class AuthService {
 
   public resendOtp(payload: ResendOtpRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/api/auth/resend-otp/`, payload);
+  }
+
+  public changePassword(payload: ChangePasswordPayload): Observable<ChangePasswordResponse> {
+    return this.http.post<ChangePasswordResponse>(`${this.apiUrl}/api/auth/change-password/`, payload);
   }
 }
