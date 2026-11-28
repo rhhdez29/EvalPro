@@ -4,6 +4,7 @@ import { UserList } from '../models/UserList.interface';
 import { PaginationResult } from '../models/PaginationResult';
 import { catchError, map, throwError } from 'rxjs';
 import { TeacherValidation } from '../../../core/models/user.inteface';
+import { environment } from '../../../../environments/environments';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,7 @@ export class UsersService {
 
   http = inject(HttpClient)
 
-  apiUrl = 'http://127.0.0.1:8000/users/'
+  apiUrl = environment.url_api + '/users/'
 
   pendingTeachersCount = signal<number>(0);
 
@@ -23,11 +24,11 @@ export class UsersService {
   getTeacherRequests() {
 
     return this.http.get<PaginationResult<TeacherValidation>>(`${this.apiUrl}pending_teachers/`)
-    .pipe(
-      map((response) => {
-        return response.results
-      })
-    )
+      .pipe(
+        map((response) => {
+          return response.results
+        })
+      )
   }
 
   toggleUserStatus(userId: string) {
@@ -45,25 +46,25 @@ export class UsersService {
     }
 
     return this.http.patch<TeacherValidation>(`${this.apiUrl}${userId}/review_teacher/`, body)
-    .pipe(
-      catchError((err: HttpErrorResponse) => {
-        let error = 'Ocurrió un error inesperado al intentar aprobar la solicitud.';
+      .pipe(
+        catchError((err: HttpErrorResponse) => {
+          let error = 'Ocurrió un error inesperado al intentar aprobar la solicitud.';
 
 
-        if (err.error && err.error.error) {
-          error = err.error.error;
-        }
-        else if (err.status === 400 || err.status === 401) {
-          // A veces DRF manda los errores en un arreglo, o bajo la llave "detail" o "non_field_errors"
-          if (err.error.non_field_errors) {
-            error = err.error.non_field_errors[0];
-          } else {
-            error = 'Ocurrió un error inesperado al intentar aprobar la solicitud.';
+          if (err.error && err.error.error) {
+            error = err.error.error;
           }
-        }
-        return throwError(() => new Error(error));
-      })
-    )
+          else if (err.status === 400 || err.status === 401) {
+            // A veces DRF manda los errores en un arreglo, o bajo la llave "detail" o "non_field_errors"
+            if (err.error.non_field_errors) {
+              error = err.error.non_field_errors[0];
+            } else {
+              error = 'Ocurrió un error inesperado al intentar aprobar la solicitud.';
+            }
+          }
+          return throwError(() => new Error(error));
+        })
+      )
   }
 
   rejectTeacher(userId: string) {
@@ -72,25 +73,25 @@ export class UsersService {
     }
 
     return this.http.patch<TeacherValidation>(`${this.apiUrl}${userId}/review_teacher/`, body)
-    .pipe(
-      catchError((err: HttpErrorResponse) => {
-        let error = 'Ocurrió un error inesperado al intentar rechazar la solicitud.';
+      .pipe(
+        catchError((err: HttpErrorResponse) => {
+          let error = 'Ocurrió un error inesperado al intentar rechazar la solicitud.';
 
 
-        if (err.error && err.error.error) {
-          error = err.error.error;
-        }
-        else if (err.status === 400 || err.status === 401) {
-          // A veces DRF manda los errores en un arreglo, o bajo la llave "detail" o "non_field_errors"
-          if (err.error.non_field_errors) {
-            error = err.error.non_field_errors[0];
-          } else {
-            error = 'Ocurrió un error inesperado al intentar rechazar la solicitud.';
+          if (err.error && err.error.error) {
+            error = err.error.error;
           }
-        }
-        return throwError(() => new Error(error));
-      })
-    )
+          else if (err.status === 400 || err.status === 401) {
+            // A veces DRF manda los errores en un arreglo, o bajo la llave "detail" o "non_field_errors"
+            if (err.error.non_field_errors) {
+              error = err.error.non_field_errors[0];
+            } else {
+              error = 'Ocurrió un error inesperado al intentar rechazar la solicitud.';
+            }
+          }
+          return throwError(() => new Error(error));
+        })
+      )
   }
 
   updatePendingTeachersCount(newCount: number) {
