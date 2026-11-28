@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import {
   LucideAngularModule,
   GraduationCap, Mail, Lock, User, ArrowRight,
-  Upload, CheckCircle, BookOpen, Briefcase, Hash, CircleX,Eye, EyeOff
+  Upload, CheckCircle, BookOpen, Briefcase, Hash, CircleX, Eye, EyeOff
 } from 'lucide-angular';
 import { OnlyLettersDirective } from '../../../../shared/directives/only-letters.directive';
 import { OnlyNumbersDirective } from '../../../../shared/directives/only-numbers.directive';
@@ -19,14 +19,14 @@ import { LoadingModalComponent } from '../../../../shared/components/loading-mod
 @Component({
   selector: 'app-teacher-form',
   imports: [CommonModule,
-            FormsModule,
-            LucideAngularModule,
-            RouterLink,
-            OnlyLettersDirective,
-            OnlyNumbersDirective,
-            ReactiveFormsModule,
-            LoadingModalComponent
-          ],
+    FormsModule,
+    LucideAngularModule,
+    RouterLink,
+    OnlyLettersDirective,
+    OnlyNumbersDirective,
+    ReactiveFormsModule,
+    LoadingModalComponent
+  ],
   templateUrl: './teacher-form.component.html',
 })
 export class TeacherFormComponent {
@@ -52,7 +52,7 @@ export class TeacherFormComponent {
     rol: ['maestro'],
     first_name: ['', Validators.required],
     last_name: ['', Validators.required],
-    email: ['', [Validators.required, this.formUtils.teacherEmailValidator()]],
+    email: ['', [Validators.required, /*this.formUtils.teacherEmailValidator()]*/]],
     password: ['', [Validators.required, Validators.minLength(8)]],
     id_teacher: ['', [Validators.required, Validators.minLength(9)]],
     faculty: ['', Validators.required]
@@ -62,23 +62,23 @@ export class TeacherFormComponent {
   // --- ICONS ---
   readonly icons = {
     GraduationCap, Mail, Lock, User, ArrowRight,
-    Upload, CheckCircle, BookOpen, Briefcase, Hash, CircleX,Eye, EyeOff
+    Upload, CheckCircle, BookOpen, Briefcase, Hash, CircleX, Eye, EyeOff
   };
 
-  constructor() {}
+  constructor() { }
 
   // --- METHODS ---
 
   togglePassword() {
-      this.showPassword.update(v => !v);
-    }
+    this.showPassword.update(v => !v);
+  }
 
 
   register() {
 
     console.log('datos Formulario: ', this.formTeacher.getRawValue())
 
-    if(this.formTeacher.invalid){
+    if (this.formTeacher.invalid) {
       this.formTeacher.markAllAsTouched();
       return;
     }
