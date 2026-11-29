@@ -1,16 +1,25 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
 import { LucideAngularModule, ArrowLeft, Trash2 } from 'lucide-angular';
 import { ExamService } from '../../../services/exam.service';
 import { DeleteModalComponent } from '../../../../../shared/components/delete-modal/delete-modal.component';
 import { LoadingModalComponent } from '../../../../../shared/components/loading-modal/loading-modal.component';
+import { LoadingInformationComponent } from '../../../../../shared/components/loading-information/loading-information.component';
 import { ModalState } from '../../../../../core/models/ModalState';
 
 @Component({
   selector: 'app-exam-results',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, DeleteModalComponent, LoadingModalComponent, RouterLink],
+  imports: [
+    CommonModule,
+    LucideAngularModule,
+    DeleteModalComponent,
+    LoadingModalComponent,
+    LoadingInformationComponent,
+    RouterLink
+  ],
   templateUrl: './exam-results.component.html'
 })
 export class ExamResultsComponent implements OnInit {
@@ -20,9 +29,9 @@ export class ExamResultsComponent implements OnInit {
   private location = inject(Location);
 
   examId: number | null = null;
-  results = signal<any[]>([]);
+  results = signal<any[] | undefined>(undefined);
   isLoading = signal(true);
-  error = signal<string | null>(null);
+  error = signal<Error | undefined>(undefined);
 
   isDeleteModalOpen = signal(false);
   studentToDelete: number | null = null;
@@ -39,27 +48,33 @@ export class ExamResultsComponent implements OnInit {
   ngOnInit() {
     this.route.paramMap.subscribe(params => {
       const id = params.get('id');
-      if (id) {
-        this.examId = Number(id);
-        this.loadResults();
+      const numericId = Number(id);
+      if (!id || !Number.isFinite(numericId) || numericId <= 0) {
+        this.examId = null;
+        this.isLoading.set(false);
+        this.error.set(new Error('Identificador de examen inválido.'));
+        return;
       }
+      this.examId = numericId;
+      this.loadResults();
     });
   }
 
   loadResults() {
     if (!this.examId) return;
     this.isLoading.set(true);
-    this.error.set(null);
-    this.examService.getExamResults(this.examId).subscribe({
-      next: (data) => {
-        this.results.set(data);
-        this.isLoading.set(false);
-      },
-      error: (err) => {
-        this.error.set(err.message || 'Error al cargar resultados');
-        this.isLoading.set(false);
-      }
-    });
+    this.error.set(undefined);
+    this.results.set(undefined);
+    this.examService.getExamResults(this.examId)
+      .pipe(finalize(() => this.isLoading.set(false)))
+      .subscribe({
+        next: (data) => {
+          this.results.set(data ?? []);
+        },
+        error: (err) => {
+          this.error.set(new Error(err?.error?.detail || err?.message || 'Error al cargar resultados'));
+        }
+      });
   }
 
   goBack() {

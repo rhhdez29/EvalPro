@@ -2,7 +2,7 @@ import { Component, signal, computed, inject, PLATFORM_ID, afterNextRender, link
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { of } from 'rxjs';
+import { EMPTY } from 'rxjs';
 import { FacadeService } from '../../../../../core/services/facade.service';
 
 import {
@@ -80,37 +80,37 @@ export class SubjectsComponent {
   // rxResource reactivo a currentPage
   subjectsResource = rxResource({
     params: () => this.currentPage(),
-    stream: ({ params: page }) => {
-      if (isPlatformBrowser(this.platformId)) {
-        return this.subjectsService.getMySubjects(page);
-      }
-      return of({ count: 0, next: null, previous: null, results: [] });
-    },
+    stream: ({ params: page }) =>
+      isPlatformBrowser(this.platformId) ? this.subjectsService.getMySubjects(page) : EMPTY,
   });
 
   // rxResource de estadísticas (carga independiente)
   statsResource = rxResource({
-    stream: () => {
-      if (isPlatformBrowser(this.platformId)) {
-        return this.subjectsService.getTeacherStats();
-      }
-      return of({ total_subjects: 0, total_students: 0, total_exams: 0 });
-    },
+    stream: () =>
+      isPlatformBrowser(this.platformId) ? this.subjectsService.getTeacherStats() : EMPTY,
   });
 
-  subjects = linkedSignal(() => this.subjectsResource.value()?.results ?? []);
+  subjectsData = computed(() =>
+    this.subjectsResource.hasValue() ? this.subjectsResource.value().results : undefined
+  );
+
+  statsData = computed(() =>
+    this.statsResource.hasValue() ? this.statsResource.value() : undefined
+  );
+
+  subjects = linkedSignal(() =>
+    this.subjectsResource.hasValue() ? this.subjectsResource.value().results : []
+  );
 
   // Paginación
-  totalCount  = computed(() => this.subjectsResource.value()?.count ?? 0);
+  totalCount  = computed(() => this.subjectsResource.hasValue() ? this.subjectsResource.value().count : 0);
   totalPages  = computed(() => Math.max(1, Math.ceil(this.totalCount() / this.PAGE_SIZE())));
-  hasNext     = computed(() => !!this.subjectsResource.value()?.next);
-  hasPrevious = computed(() => !!this.subjectsResource.value()?.previous);
+  hasNext     = computed(() => this.subjectsResource.hasValue() ? !!this.subjectsResource.value().next : false);
+  hasPrevious = computed(() => this.subjectsResource.hasValue() ? !!this.subjectsResource.value().previous : false);
 
-  isSubjectsEmpty = computed(() => {
-    const data = this.subjectsResource.value();
-    if (!data) return false;
-    return data.results.length === 0;
-  });
+  isSubjectsEmpty = computed(() =>
+    this.subjectsResource.hasValue() ? this.subjectsResource.value().results.length === 0 : false
+  );
 
   // Mapeo de iconos para el HTML
   readonly icons = { Plus, BookOpen, Users, FileText, MoreVertical, Edit, Trash2, AlertCircle, Eye };
@@ -120,7 +120,12 @@ export class SubjectsComponent {
 
   constructor() {
     afterNextRender(() => {
-      this.subjectsResource.reload();
+      if (!this.subjectsResource.isLoading() && !this.subjectsResource.hasValue()) {
+        this.subjectsResource.reload();
+      }
+      if (!this.statsResource.isLoading() && !this.statsResource.hasValue()) {
+        this.statsResource.reload();
+      }
     });
   }
 

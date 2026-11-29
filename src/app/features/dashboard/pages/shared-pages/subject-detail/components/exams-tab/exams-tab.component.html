@@ -16,19 +16,11 @@
   <loading-information
     [isLoading]="examsResource.isLoading()"
     [error]="examsResource.error()"
-    [data]="examsResource.value()"
+    [data]="examsData()"
     [emptyMessage]="'No hay examenes para esta materia aun.'"
   >
-  <app-delete-modal
-    [isOpen]="isModalDeleteOpen()"
-    (cancel)="closeDeleteModal()"
-    [message]="messageDelete"
-    (confirm)="deleteExam()"
-  />
-
-  @if (!examsResource.error() || !isExamsEmpty()) {
     <div class="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4">
-      @for (exam of examsResource.value()?.results; track exam.id) {
+      @for (exam of examsData() ?? []; track exam.id) {
         <div class="bg-white rounded-xl border border-gray-200 p-4 sm:p-6 hover:shadow-md transition-all flex flex-col justify-between dark:bg-gray-800 dark:border-gray-700">
 
           <div>
@@ -155,18 +147,17 @@
         </div>
       }
     </div>
-  }
 
-  <!-- Paginación centrada -->
-  <div class="mt-6 flex justify-center w-full">
-    <app-pagination
-      [currentPage]="currentPage()"
-      [totalPages]="totalPages()"
-      [hasNext]="hasNext()"
-      [hasPrevious]="hasPrevious()"
-      (pageChange)="onPageChange($event)"
-    />
-  </div>
+    <!-- Paginación centrada -->
+    <div class="mt-6 flex justify-center w-full">
+      <app-pagination
+        [currentPage]="currentPage()"
+        [totalPages]="totalPages()"
+        [hasNext]="hasNext()"
+        [hasPrevious]="hasPrevious()"
+        (pageChange)="onPageChange($event)"
+      />
+    </div>
 
   </loading-information>
 
@@ -183,6 +174,13 @@
     </div>
   }
 </div>
+
+<app-delete-modal
+  [isOpen]="isModalDeleteOpen()"
+  (cancel)="closeDeleteModal()"
+  [message]="messageDelete"
+  (confirm)="deleteExam()"
+/>
 
 <loading-modal
     [status]="modalState().status"

@@ -1,6 +1,7 @@
-import { Component, input, signal, computed, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, input, signal, computed, inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { EMPTY } from 'rxjs';
 import * as pdfjsLib from 'pdfjs-dist';
 import { SubjectService } from '../../../../../services/subject.service';
 import { AddStudentModalComponent } from "./components/add-student-modal/add-student-modal.component";
@@ -24,7 +25,13 @@ const PAGE_SIZE = 10;
 @Component({
   selector: 'students-tab',
   standalone: true,
-  imports: [CommonModule, AddStudentModalComponent, LoadingModalComponent, PaginationComponent],
+  imports: [
+    CommonModule,
+    AddStudentModalComponent,
+    LoadingInformationComponent,
+    LoadingModalComponent,
+    PaginationComponent,
+  ],
   templateUrl: './students-tab.component.html'
 })
 export class StudentsTabComponent {
@@ -33,6 +40,7 @@ export class StudentsTabComponent {
 
   // Servicio
   subjectService = inject(SubjectService);
+  private platformId = inject(PLATFORM_ID);
 
   // Paginación
   currentPage = signal(1);
@@ -51,19 +59,26 @@ export class StudentsTabComponent {
   // rxResource reactivo a subjectId + currentPage
   students = rxResource({
     params: () => ({ subjectId: this.subjectId(), page: this.currentPage() }),
-    stream: ({ params }) => this.subjectService.getStudentsBySubject(params.subjectId, params.page)
+    stream: ({ params }) =>
+      isPlatformBrowser(this.platformId)
+        ? this.subjectService.getStudentsBySubject(params.subjectId, params.page)
+        : EMPTY
   });
 
+  studentsData = computed(() =>
+    this.students.hasValue() ? this.students.value().results : undefined
+  );
+
   // Paginación computed
-  totalCount  = computed(() => this.students.value()?.count ?? 0);
+  totalCount  = computed(() => this.students.hasValue() ? this.students.value().count : 0);
   totalPages  = computed(() => Math.max(1, Math.ceil(this.totalCount() / PAGE_SIZE)));
-  hasNext     = computed(() => !!this.students.value()?.next);
-  hasPrevious = computed(() => !!this.students.value()?.previous);
+  hasNext     = computed(() => this.students.hasValue() ? !!this.students.value().next : false);
+  hasPrevious = computed(() => this.students.hasValue() ? !!this.students.value().previous : false);
 
   // Filtrado reactivo dentro de la página actual
   filteredStudents = computed(() => {
     const query = this.searchQuery().toLowerCase();
-    const results = this.students.value()?.results ?? [];
+    const results = this.students.hasValue() ? this.students.value().results : [];
     if (!query) return results;
 
     return results.filter(student =>

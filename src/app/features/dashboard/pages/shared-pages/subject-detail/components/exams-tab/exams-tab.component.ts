@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, PLATFORM_ID, signal } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { of } from 'rxjs';
+import { EMPTY } from 'rxjs';
 
 import {
   LucideAngularModule,
@@ -74,25 +74,25 @@ export class ExamsTabComponent {
   // rxResource reactivo a subjectId + currentPage
   examsResource = rxResource({
     params: () => ({ subjectId: this.subjectId(), page: this.currentPage() }),
-    stream: ({ params }) => {
-      if (isPlatformBrowser(this.platformId)) {
-        return this.examService.getExamsBySubject(params.subjectId, params.page);
-      }
-      return of({ count: 0, next: null, previous: null, results: [] });
-    },
+    stream: ({ params }) =>
+      isPlatformBrowser(this.platformId)
+        ? this.examService.getExamsBySubject(params.subjectId, params.page)
+        : EMPTY,
   });
+
+  examsData = computed(() =>
+    this.examsResource.hasValue() ? this.examsResource.value().results : undefined
+  );
 
   // Paginación computed
-  totalCount  = computed(() => this.examsResource.value()?.count ?? 0);
+  totalCount  = computed(() => this.examsResource.hasValue() ? this.examsResource.value().count : 0);
   totalPages  = computed(() => Math.max(1, Math.ceil(this.totalCount() / PAGE_SIZE)));
-  hasNext     = computed(() => !!this.examsResource.value()?.next);
-  hasPrevious = computed(() => !!this.examsResource.value()?.previous);
+  hasNext     = computed(() => this.examsResource.hasValue() ? !!this.examsResource.value().next : false);
+  hasPrevious = computed(() => this.examsResource.hasValue() ? !!this.examsResource.value().previous : false);
 
-  isExamsEmpty = computed(() => {
-    const data = this.examsResource.value();
-    if (!data) return false;
-    return data.results.length === 0;
-  });
+  isExamsEmpty = computed(() =>
+    this.examsResource.hasValue() ? this.examsResource.value().results.length === 0 : false
+  );
 
   // Iconos
   readonly icons = { Plus, Calendar, Clock, MoreVertical, Edit, Trash2, Eye, List, FileText };
@@ -196,10 +196,9 @@ export class ExamsTabComponent {
   }
 
   changeStatus(id: number) {
-    const data = this.examsResource.value();
-    if (!data) return;
+    if (!this.examsResource.hasValue()) return;
 
-    const exam = data.results.find(e => e.id === id);
+    const exam = this.examsResource.value().results.find(e => e.id === id);
     if (!exam) return;
 
     this.examService.changeStatus(id, exam.status).subscribe({

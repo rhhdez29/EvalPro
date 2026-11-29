@@ -167,29 +167,28 @@
       </button>
     </div>
 
-    <div class="mb-4">
-      <div class="relative w-full">
-        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-        <input
-          type="text"
-          placeholder="Buscar estudiantes..."
-          [value]="searchQuery()"
-          (input)="updateSearchQuery($event)"
-          class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all text-sm sm:text-base outline-none dark:border-gray-600 dark:text-gray-100 dark:bg-gray-700"
-        />
+    <loading-information
+      [isLoading]="students.isLoading()"
+      [error]="students.error()"
+      [data]="studentsData()"
+      [emptyMessage]="'No se encontraron estudiantes para esta materia.'"
+    >
+      <div class="mb-4">
+        <div class="relative w-full">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          <input
+            type="text"
+            placeholder="Buscar estudiantes..."
+            [value]="searchQuery()"
+            (input)="updateSearchQuery($event)"
+            class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all text-sm sm:text-base outline-none dark:border-gray-600 dark:text-gray-100 dark:bg-gray-700"
+          />
+        </div>
       </div>
-    </div>
 
-    <!-- Contenedor con scroll horizontal para salvar el layout en pantallas estrechas -->
-    <div class="overflow-x-auto w-full">
-      <div class="space-y-2 min-w-[480px] sm:min-w-full">
-
-        @if (students.isLoading()) {
-          <div class="text-center py-8 text-gray-500 flex flex-col items-center dark:text-gray-400">
-            <svg class="animate-spin h-8 w-8 text-yellow-500 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-            <p class="text-sm sm:text-base">Cargando estudiantes...</p>
-          </div>
-        } @else {
+      <!-- Contenedor con scroll horizontal para salvar el layout en pantallas estrechas -->
+      <div class="overflow-x-auto w-full">
+        <div class="space-y-2 min-w-[480px] sm:min-w-full">
           @for (student of filteredStudents(); track student.id) {
             <div class="flex items-center justify-between p-3 sm:p-4 hover:bg-gray-50 rounded-lg transition-colors dark:hover:bg-gray-700">
               <div class="flex items-center gap-3 sm:gap-4 min-w-0">
@@ -216,20 +215,20 @@
               No se encontraron estudiantes para esta materia.
             </div>
           }
-        }
+        </div>
       </div>
-    </div>
 
-    <!-- Paginación centrada -->
-    <div class="mt-4 flex justify-center w-full">
-      <app-pagination
-        [currentPage]="currentPage()"
-        [totalPages]="totalPages()"
-        [hasNext]="hasNext()"
-        [hasPrevious]="hasPrevious()"
-        (pageChange)="onPageChange($event)"
-      />
-    </div>
+      <!-- Paginación centrada -->
+      <div class="mt-4 flex justify-center w-full">
+        <app-pagination
+          [currentPage]="currentPage()"
+          [totalPages]="totalPages()"
+          [hasNext]="hasNext()"
+          [hasPrevious]="hasPrevious()"
+          (pageChange)="onPageChange($event)"
+        />
+      </div>
+    </loading-information>
 
   </div>
 </div>
