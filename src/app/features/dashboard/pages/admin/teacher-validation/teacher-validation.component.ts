@@ -1,5 +1,5 @@
-import { Component, signal, computed, inject, afterNextRender, effect } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, signal, computed, inject, afterNextRender, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
   LucideAngularModule,
   Check,
@@ -11,16 +11,17 @@ import {
   Hash
 } from 'lucide-angular';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { EMPTY } from 'rxjs';
 import { UsersService } from '../../../services/users.service';
 import { WarningModalComponent } from "../../../../../shared/components/warning-modal/warning-modal.component";
-import { LandingComponent } from "../../../../landing/pages/landing.component";
 import { LoadingModalComponent } from "../../../../../shared/components/loading-modal/loading-modal.component";
+import { LoadingInformationComponent } from "../../../../../shared/components/loading-information/loading-information.component";
 import { ModalState } from '../../../../../core/models/ModalState';
 @Component({
   selector: 'app-teacher-validation',
   standalone: true,
   // CommonModule es clave para usar el | date pipe en el HTML
-  imports: [CommonModule, LucideAngularModule, WarningModalComponent, LoadingModalComponent],
+  imports: [CommonModule, LucideAngularModule, WarningModalComponent, LoadingModalComponent, LoadingInformationComponent],
   templateUrl: './teacher-validation.component.html'
 })
 export class TeacherValidationComponent {
@@ -29,6 +30,7 @@ export class TeacherValidationComponent {
   readonly icons = { Check, X, Eye, UserCheck, Mail, Briefcase, Hash };
 
   private usersService = inject(UsersService);
+  private platformId = inject(PLATFORM_ID);
   id_teacher_selected = signal<string>('');
   isApproveModalOpen = signal(false);
   isRejectModalOpen = signal(false);
@@ -39,19 +41,23 @@ export class TeacherValidationComponent {
   });
 
 
-  // ESTADOS DERIVADOS (Reemplaza los filter/length sueltos en el render)
-  // pendingRequests = computed(() => this.teacherRequest().filter(r => r.status === 'pending'));
-  // approvedRequests = computed(() => this.teacherRequest.value()?.filter(r => r.status === 'approved'));
-  pendingCount = computed(() => this.teacherRequest.value()?.length ?? 0);
-  // totalRequests = computed(() => this.teacherRequest().length);
-
   teacherRequest = rxResource({
-    stream: () => this.usersService.getTeacherRequests()
-  })
+    stream: () => isPlatformBrowser(this.platformId) ? this.usersService.getTeacherRequests() : EMPTY
+  });
+
+  // ESTADOS DERIVADOS (Reemplaza los filter/length sueltos en el render)
+  teacherRequestsData = computed(() =>
+    this.teacherRequest.hasValue() ? this.teacherRequest.value() : undefined
+  );
+  pendingCount = computed(() =>
+    this.teacherRequest.hasValue() ? this.teacherRequest.value().length : 0
+  );
 
   constructor(){
     afterNextRender(() => {
-      this.teacherRequest.reload();
+      if (!this.teacherRequest.isLoading() && !this.teacherRequest.hasValue()) {
+        this.teacherRequest.reload();
+      }
     });
   }
 

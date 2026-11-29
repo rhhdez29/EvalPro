@@ -13,163 +13,170 @@
     </button>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
-    <div class="bg-white rounded-xl p-4 sm:p-6 border border-gray-200 dark:bg-gray-800 dark:border-gray-700">
-      <p class="text-xs sm:text-sm text-gray-600 mb-1 dark:text-gray-400">Total de Usuarios</p>
-      <p class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">{{ totalUsers() }}</p>
-    </div>
-    <div class="bg-white rounded-xl p-4 sm:p-6 border border-gray-200 dark:bg-gray-800 dark:border-gray-700">
-      <p class="text-xs sm:text-sm text-gray-600 mb-1 dark:text-gray-400">Administradores</p>
-      <p class="text-2xl sm:text-3xl font-bold text-red-600 dark:text-red-400">{{ adminCount() }}</p>
-    </div>
-    <div class="bg-white rounded-xl p-4 sm:p-6 border border-gray-200 dark:bg-gray-800 dark:border-gray-700">
-      <p class="text-xs sm:text-sm text-gray-600 mb-1 dark:text-gray-400">Profesores</p>
-      <p class="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400">{{ teacherCount() }}</p>
-    </div>
-    <div class="bg-white rounded-xl p-4 sm:p-6 border border-gray-200 dark:bg-gray-800 dark:border-gray-700">
-      <p class="text-xs sm:text-sm text-gray-600 mb-1 dark:text-gray-400">Estudiantes</p>
-      <p class="text-2xl sm:text-3xl font-bold text-green-600 dark:text-green-400">{{ studentCount() }}</p>
-    </div>
-  </div>
-
-  <div class="flex flex-col sm:flex-row gap-4 mb-6 w-full">
-    <div class="flex-1 w-full">
-      <div class="relative">
-        <lucide-icon [img]="icons.Search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
-        <input
-          type="text"
-          placeholder="Buscar usuarios por nombre o correo electrónico..."
-          [(ngModel)]="searchQuery"
-          class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none text-sm sm:text-base dark:border-gray-600 dark:text-gray-100 dark:bg-gray-700"
-        />
+  <loading-information
+    [isLoading]="users.isLoading()"
+    [error]="users.error()"
+    [data]="usersData()"
+    [emptyMessage]="'No hay usuarios registrados.'"
+  >
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
+      <div class="bg-white rounded-xl p-4 sm:p-6 border border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+        <p class="text-xs sm:text-sm text-gray-600 mb-1 dark:text-gray-400">Total de Usuarios</p>
+        <p class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">{{ totalUsers() }}</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 sm:p-6 border border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+        <p class="text-xs sm:text-sm text-gray-600 mb-1 dark:text-gray-400">Administradores</p>
+        <p class="text-2xl sm:text-3xl font-bold text-red-600 dark:text-red-400">{{ adminCount() }}</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 sm:p-6 border border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+        <p class="text-xs sm:text-sm text-gray-600 mb-1 dark:text-gray-400">Profesores</p>
+        <p class="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400">{{ teacherCount() }}</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 sm:p-6 border border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+        <p class="text-xs sm:text-sm text-gray-600 mb-1 dark:text-gray-400">Estudiantes</p>
+        <p class="text-2xl sm:text-3xl font-bold text-green-600 dark:text-green-400">{{ studentCount() }}</p>
       </div>
     </div>
-    <select
-      [(ngModel)]="roleFilter"
-      class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none bg-white w-full sm:w-auto min-w-[150px] text-sm sm:text-base dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
-    >
-      <option value="all">Todos los Roles</option>
-      <option value="administrador">Administrador</option>
-      <option value="maestro">Maestro</option>
-      <option value="alumno">Alumno</option>
-    </select>
-  </div>
 
-  <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow dark:bg-gray-800 dark:border-gray-700">
-    <div class="overflow-x-auto w-full">
-      <table class="w-full min-w-[650px]">
-        <thead class="bg-gray-50 border-b border-gray-200 dark:bg-gray-700 dark:border-gray-700">
-          <tr>
-            <th class="px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100">Nombre</th>
-            <th class="px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100">Correo Electrónico</th>
-            <th class="px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100">Rol</th>
-            <th class="px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100">Estado</th>
-            <th class="px-6 py-4 text-right text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100">Acciones</th>
-          </tr>
-        </thead>
-
-        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-
-          @if (filteredUsers().length === 0) {
-            <tr class="dark:bg-gray-800 dark:even:bg-gray-750">
-              <td colspan="5" class="px-6 py-8 text-center text-gray-500 text-sm dark:text-gray-400">
-                No se encontraron usuarios que coincidan con los filtros.
-              </td>
-            </tr>
-          }
-
-          @for (user of filteredUsers(); track user.id) {
-            <tr class="hover:bg-gray-50 transition-colors dark:hover:bg-gray-700 dark:bg-gray-800 dark:even:bg-gray-750">
-
-              <td class="px-6 py-4">
-                <div class="font-medium text-gray-900 text-sm sm:text-base dark:text-gray-100">{{ user.complete_name }}</div>
-              </td>
-
-              <td class="px-6 py-4">
-                <div class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{{ user.email }}</div>
-              </td>
-
-              <td class="px-6 py-4">
-                <span class="px-3 py-1 rounded-full text-xs font-medium border capitalize {{ getRoleBadgeClass(user.role ) }}">
-                  {{ user.role }}
-                </span>
-              </td>
-
-              <td class="px-6 py-4">
-                <span
-                  class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border capitalize"
-                  [class.bg-green-100]="user.status === true"
-                  [class.text-green-700]="user.status === true"
-                  [class.border-green-300]="user.status === true"
-                  [class.bg-gray-100]="user.status !== true"
-                  [class.text-gray-700]="user.status !== true"
-                  [class.border-gray-300]="user.status !== true"
-                >
-                  {{ user.status ? 'Activo' : 'Inactivo' }}
-                </span>
-              </td>
-
-              <td class="px-6 py-4 text-right">
-                <div class="relative flex items-center justify-end dropdown dropdown-end">
-
-                  <button
-                    tabindex="0"
-                    role="button"
-                    (click)="$event.stopPropagation()"
-                    [disabled]="user.role === 'administrador'"
-                    class="p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed dark:hover:bg-gray-700"
-                  >
-                    <lucide-icon [img]="icons.MoreVertical" class="w-5 h-5 text-gray-600 dark:text-gray-400"></lucide-icon>
-                  </button>
-
-                  <ul
-                    tabindex="0"
-                    class="dropdown-content menu bg-white rounded-box z-[1] w-36 p-2 shadow-xl mt-2 border border-gray-100 dark:bg-gray-800 dark:border-gray-700"
-                  >
-                    <li>
-                      <button
-                        [disabled]="user.role === 'administrador'"
-                        (click)="openWarningModal(user.id.toString(), user.status)"
-                        class="text-gray-700 hover:bg-gray-100 hover:text-gray-900 cursor-pointer flex items-center gap-2 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white"
-                      >
-                        <lucide-icon [img]="icons.Edit" class="w-4 h-4"></lucide-icon>
-                        {{ user.status ? 'Desactivar' : 'Activar'}}
-                      </button>
-                    </li>
-
-                    <li>
-                      <button
-                        [disabled]="user.role === 'administrador'"
-                        (click)="openDeleteModal(user.id.toString())"
-                        class="text-red-600 hover:bg-red-50 hover:text-red-700 cursor-pointer flex items-center gap-2 dark:text-red-400 dark:hover:bg-red-500/10"
-                      >
-                        <lucide-icon [img]="icons.Trash2" class="w-4 h-4"></lucide-icon>
-                        Eliminar
-                      </button>
-                    </li>
-                  </ul>
-
-                </div>
-              </td>
-
-            </tr>
-          }
-        </tbody>
-      </table>
+    <div class="flex flex-col sm:flex-row gap-4 mb-6 w-full">
+      <div class="flex-1 w-full">
+        <div class="relative">
+          <lucide-icon [img]="icons.Search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
+          <input
+            type="text"
+            placeholder="Buscar usuarios por nombre o correo electrónico..."
+            [(ngModel)]="searchQuery"
+            class="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none text-sm sm:text-base dark:border-gray-600 dark:text-gray-100 dark:bg-gray-700"
+          />
+        </div>
+      </div>
+      <select
+        [(ngModel)]="roleFilter"
+        class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all outline-none bg-white w-full sm:w-auto min-w-[150px] text-sm sm:text-base dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
+      >
+        <option value="all">Todos los Roles</option>
+        <option value="administrador">Administrador</option>
+        <option value="maestro">Maestro</option>
+        <option value="alumno">Alumno</option>
+      </select>
     </div>
 
-    <!-- Paginación -->
-    <div class="p-4 border-t border-gray-200 flex justify-center dark:border-gray-700">
-      <app-pagination
-        [currentPage]="currentPage()"
-        [totalPages]="totalPages()"
-        [hasNext]="hasNext()"
-        [hasPrevious]="hasPrevious()"
-        (pageChange)="onPageChange($event)"
-      />
-    </div>
+    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow dark:bg-gray-800 dark:border-gray-700">
+      <div class="overflow-x-auto w-full">
+        <table class="w-full min-w-[650px]">
+          <thead class="bg-gray-50 border-b border-gray-200 dark:bg-gray-700 dark:border-gray-700">
+            <tr>
+              <th class="px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100">Nombre</th>
+              <th class="px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100">Correo Electrónico</th>
+              <th class="px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100">Rol</th>
+              <th class="px-6 py-4 text-left text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100">Estado</th>
+              <th class="px-6 py-4 text-right text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-100">Acciones</th>
+            </tr>
+          </thead>
 
-  </div>
+          <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+
+            @if (filteredUsers().length === 0) {
+              <tr class="dark:bg-gray-800 dark:even:bg-gray-750">
+                <td colspan="5" class="px-6 py-8 text-center text-gray-500 text-sm dark:text-gray-400">
+                  No se encontraron usuarios que coincidan con los filtros.
+                </td>
+              </tr>
+            }
+
+            @for (user of filteredUsers(); track user.id) {
+              <tr class="hover:bg-gray-50 transition-colors dark:hover:bg-gray-700 dark:bg-gray-800 dark:even:bg-gray-750">
+
+                <td class="px-6 py-4">
+                  <div class="font-medium text-gray-900 text-sm sm:text-base dark:text-gray-100">{{ user.complete_name }}</div>
+                </td>
+
+                <td class="px-6 py-4">
+                  <div class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{{ user.email }}</div>
+                </td>
+
+                <td class="px-6 py-4">
+                  <span class="px-3 py-1 rounded-full text-xs font-medium border capitalize {{ getRoleBadgeClass(user.role ) }}">
+                    {{ user.role }}
+                  </span>
+                </td>
+
+                <td class="px-6 py-4">
+                  <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium border capitalize"
+                    [class.bg-green-100]="user.status === true"
+                    [class.text-green-700]="user.status === true"
+                    [class.border-green-300]="user.status === true"
+                    [class.bg-gray-100]="user.status !== true"
+                    [class.text-gray-700]="user.status !== true"
+                    [class.border-gray-300]="user.status !== true"
+                  >
+                    {{ user.status ? 'Activo' : 'Inactivo' }}
+                  </span>
+                </td>
+
+                <td class="px-6 py-4 text-right">
+                  <div class="relative flex items-center justify-end dropdown dropdown-end">
+
+                    <button
+                      tabindex="0"
+                      role="button"
+                      (click)="$event.stopPropagation()"
+                      [disabled]="user.role === 'administrador'"
+                      class="p-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed dark:hover:bg-gray-700"
+                    >
+                      <lucide-icon [img]="icons.MoreVertical" class="w-5 h-5 text-gray-600 dark:text-gray-400"></lucide-icon>
+                    </button>
+
+                    <ul
+                      tabindex="0"
+                      class="dropdown-content menu bg-white rounded-box z-[1] w-36 p-2 shadow-xl mt-2 border border-gray-100 dark:bg-gray-800 dark:border-gray-700"
+                    >
+                      <li>
+                        <button
+                          [disabled]="user.role === 'administrador'"
+                          (click)="openWarningModal(user.id.toString(), user.status)"
+                          class="text-gray-700 hover:bg-gray-100 hover:text-gray-900 cursor-pointer flex items-center gap-2 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white"
+                        >
+                          <lucide-icon [img]="icons.Edit" class="w-4 h-4"></lucide-icon>
+                          {{ user.status ? 'Desactivar' : 'Activar'}}
+                        </button>
+                      </li>
+
+                      <li>
+                        <button
+                          [disabled]="user.role === 'administrador'"
+                          (click)="openDeleteModal(user.id.toString())"
+                          class="text-red-600 hover:bg-red-50 hover:text-red-700 cursor-pointer flex items-center gap-2 dark:text-red-400 dark:hover:bg-red-500/10"
+                        >
+                          <lucide-icon [img]="icons.Trash2" class="w-4 h-4"></lucide-icon>
+                          Eliminar
+                        </button>
+                      </li>
+                    </ul>
+
+                  </div>
+                </td>
+
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Paginación -->
+      <div class="p-4 border-t border-gray-200 flex justify-center dark:border-gray-700">
+        <app-pagination
+          [currentPage]="currentPage()"
+          [totalPages]="totalPages()"
+          [hasNext]="hasNext()"
+          [hasPrevious]="hasPrevious()"
+          (pageChange)="onPageChange($event)"
+        />
+      </div>
+
+    </div>
+  </loading-information>
 </div>
 
 <app-delete-modal

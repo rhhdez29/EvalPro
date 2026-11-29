@@ -17,7 +17,7 @@ import { SubjectService } from '../../../services/subject.service';
 import { FormSubjectComponent } from '../../../components/form-subject/form-subject.component';
 import { CreateSubjectForm, EditSubjectForm } from '../../../models/subject.interface';
 import { LoadingInformationComponent } from "../../../../../shared/components/loading-information/loading-information.component";
-import { of } from 'rxjs';
+import { EMPTY } from 'rxjs';
 import { DeleteModalComponent } from "../../../../../shared/components/delete-modal/delete-modal.component";
 import { ModalState } from '../../../../../core/models/ModalState';
 import { LoadingModalComponent } from "../../../../../shared/components/loading-modal/loading-modal.component";
@@ -97,16 +97,18 @@ export class SubjectManagementComponent {
   // --- RX RESOURCE reactivo a currentPage ---
   subjectsResource = rxResource({
     params: () => this.currentPage(),
-    stream: ({ params: page }) => {
-      if (isPlatformBrowser(this.platformId)) {
-        return this.subjectsService.getSubjects(page);
-      }
-      return of({ count: 0, next: null, previous: null, results: [] });
-    },
+    stream: ({ params: page }) =>
+      isPlatformBrowser(this.platformId) ? this.subjectsService.getSubjects(page) : EMPTY,
   });
 
+  subjectsData = computed(() =>
+    this.subjectsResource.hasValue() ? this.subjectsResource.value().results : undefined
+  );
+
   // linkedSignal apunta a results de la página actual
-  subjects = linkedSignal(() => this.subjectsResource.value()?.results ?? []);
+  subjects = linkedSignal(() =>
+    this.subjectsResource.hasValue() ? this.subjectsResource.value().results : []
+  );
 
   // --- ESTADOS DERIVADOS ---
 
@@ -120,20 +122,18 @@ export class SubjectManagementComponent {
     );
   });
 
-  isSubjectsEmpty = computed(() => {
-    const data = this.subjectsResource.value();
-    if (!data) return false;
-    return data.results.length === 0;
-  });
+  isSubjectsEmpty = computed(() =>
+    this.subjectsResource.hasValue() ? this.subjectsResource.value().results.length === 0 : false
+  );
 
   // Paginación
-  totalCount  = computed(() => this.subjectsResource.value()?.count ?? 0);
+  totalCount  = computed(() => this.subjectsResource.hasValue() ? this.subjectsResource.value().count : 0);
   totalPages  = computed(() => Math.max(1, Math.ceil(this.totalCount() / PAGE_SIZE)));
-  hasNext     = computed(() => !!this.subjectsResource.value()?.next);
-  hasPrevious = computed(() => !!this.subjectsResource.value()?.previous);
+  hasNext     = computed(() => this.subjectsResource.hasValue() ? !!this.subjectsResource.value().next : false);
+  hasPrevious = computed(() => this.subjectsResource.hasValue() ? !!this.subjectsResource.value().previous : false);
 
   // Estadísticas (basadas en la página actual)
-  totalSubjects    = computed(() => this.subjectsResource.value()?.count ?? 0);
+  totalSubjects    = computed(() => this.subjectsResource.hasValue() ? this.subjectsResource.value().count : 0);
   activeTeachers   = computed(() => new Set(this.subjects().map(s => s.teacher_name)).size);
   departmentsCount = computed(() => new Set(this.subjects().map(s => s.department)).size);
 
@@ -151,7 +151,9 @@ export class SubjectManagementComponent {
 
   constructor() {
     afterNextRender(() => {
-      this.subjectsResource.reload();
+      if (!this.subjectsResource.isLoading() && !this.subjectsResource.hasValue()) {
+        this.subjectsResource.reload();
+      }
     });
   }
 

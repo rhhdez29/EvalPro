@@ -1,5 +1,5 @@
-import { Component, signal, computed, inject, afterNextRender } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, signal, computed, inject, afterNextRender, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
   LucideAngularModule,
@@ -10,12 +10,14 @@ import {
   Trash2
 } from 'lucide-angular';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { EMPTY } from 'rxjs';
 import { UsersService } from '../../../services/users.service';
 import { UserList } from '../../../models/UserList.interface';
 import { DeleteModalComponent } from "../../../../../shared/components/delete-modal/delete-modal.component";
 import { WarningModalComponent } from "../../../../../shared/components/warning-modal/warning-modal.component";
 import { ModalState } from '../../../../../core/models/ModalState';
 import { LoadingModalComponent } from "../../../../../shared/components/loading-modal/loading-modal.component";
+import { LoadingInformationComponent } from "../../../../../shared/components/loading-information/loading-information.component";
 import { PaginationComponent } from "../../../../../shared/components/pagination/pagination.component";
 
 const PAGE_SIZE = 10;
@@ -30,6 +32,7 @@ const PAGE_SIZE = 10;
     DeleteModalComponent,
     WarningModalComponent,
     LoadingModalComponent,
+    LoadingInformationComponent,
     PaginationComponent,
   ],
   templateUrl: './users-list.component.html'
@@ -55,12 +58,18 @@ export class UsersListComponent {
   });
 
   private usersService = inject(UsersService);
+  private platformId = inject(PLATFORM_ID);
 
   // --- RX RESOURCE reactivo a currentPage ---
   users = rxResource({
     params: () => this.currentPage(),
-    stream: ({ params: page }) => this.usersService.getUsers(page),
+    stream: ({ params: page }) =>
+      isPlatformBrowser(this.platformId) ? this.usersService.getUsers(page) : EMPTY,
   });
+
+  usersData = computed(() =>
+    this.users.hasValue() ? this.users.value().results : undefined
+  );
 
   // --- ESTADOS DERIVADOS ---
 
@@ -68,7 +77,7 @@ export class UsersListComponent {
   filteredUsers = computed(() => {
     const query  = this.searchQuery().toLowerCase();
     const filter = this.roleFilter();
-    const results = this.users.value()?.results ?? [];
+    const results = this.users.hasValue() ? this.users.value().results : [];
 
     return results.filter(user => {
       const matchesSearch = user.complete_name.toLowerCase().includes(query) ||
@@ -79,20 +88,22 @@ export class UsersListComponent {
   });
 
   // Paginación
-  totalCount  = computed(() => this.users.value()?.count ?? 0);
+  totalCount  = computed(() => this.users.hasValue() ? this.users.value().count : 0);
   totalPages  = computed(() => Math.max(1, Math.ceil(this.totalCount() / PAGE_SIZE)));
-  hasNext     = computed(() => !!this.users.value()?.next);
-  hasPrevious = computed(() => !!this.users.value()?.previous);
+  hasNext     = computed(() => this.users.hasValue() ? !!this.users.value().next : false);
+  hasPrevious = computed(() => this.users.hasValue() ? !!this.users.value().previous : false);
 
   // Estadísticas (de la página actual)
-  totalUsers   = computed(() => this.users.value()?.count ?? 0);
-  adminCount   = computed(() => this.users.value()?.results?.filter(u => u.role === 'administrador').length ?? 0);
-  teacherCount = computed(() => this.users.value()?.results?.filter(u => u.role === 'maestro').length ?? 0);
-  studentCount = computed(() => this.users.value()?.results?.filter(u => u.role === 'alumno').length ?? 0);
+  totalUsers   = computed(() => this.users.hasValue() ? this.users.value().count : 0);
+  adminCount   = computed(() => this.users.hasValue() ? this.users.value().results.filter(u => u.role === 'administrador').length : 0);
+  teacherCount = computed(() => this.users.hasValue() ? this.users.value().results.filter(u => u.role === 'maestro').length : 0);
+  studentCount = computed(() => this.users.hasValue() ? this.users.value().results.filter(u => u.role === 'alumno').length : 0);
 
   constructor() {
     afterNextRender(() => {
-      this.users.reload();
+      if (!this.users.isLoading() && !this.users.hasValue()) {
+        this.users.reload();
+      }
     });
   }
 
