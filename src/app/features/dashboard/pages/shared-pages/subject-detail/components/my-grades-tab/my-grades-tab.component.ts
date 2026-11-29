@@ -1,13 +1,14 @@
-import { Component, input, computed, inject } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common';
+import { Component, input, computed, inject, PLATFORM_ID, afterNextRender } from '@angular/core';
+import { CommonModule, DatePipe, isPlatformBrowser } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { LucideAngularModule, AlertCircle } from 'lucide-angular';
 import { SubjectService } from '../../../../../services/subject.service';
-import { map } from 'rxjs';
+import { EMPTY, map } from 'rxjs';
 
 @Component({
   selector: 'app-my-grades-tab',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, LucideAngularModule],
   providers: [DatePipe],
   templateUrl: './my-grades-tab.component.html'
 })
@@ -15,24 +16,47 @@ export class MyGradesTabComponent {
   subjectId = input.required<string>();
 
   private subjectService = inject(SubjectService);
+  private platformId = inject(PLATFORM_ID);
+
+  readonly icons = { AlertCircle };
 
   grades = rxResource({
     params: () => this.subjectId(),
-    stream: () => this.subjectService.getStudentGrades(this.subjectId()).pipe(
-      map((response: any) => {
-        console.log(response);
-        if (!response) return [];
-        if (Array.isArray(response)) return response;
-        if (response.results && Array.isArray(response.results)) return response.results;
-        return [];
-      })
-    )
+    stream: ({ params }) =>
+      isPlatformBrowser(this.platformId)
+        ? this.subjectService.getStudentGrades(params).pipe(
+            map((response: any) => {
+              if (!response) return [];
+              if (Array.isArray(response)) return response;
+              if (response.results && Array.isArray(response.results)) return response.results;
+              return [];
+            })
+          )
+        : EMPTY
   });
 
+  gradesList = computed(() =>
+    this.grades.hasValue() ? this.grades.value() : []
+  );
+  isLoading = computed(() => this.grades.isLoading());
+  hasError = computed(() => !!this.grades.error());
+
   // Contadores
-  completedCount = computed(() => this.grades.value()?.filter((g: any) => g.status === 'completed').length || 0);
-  pendingGradingCount = computed(() => this.grades.value()?.filter((g: any) => g.status === 'needs_grading').length || 0);
-  annulledCount = computed(() => this.grades.value()?.filter((g: any) => g.status === 'annulled_by_fraud').length || 0);
+  completedCount = computed(() => this.gradesList().filter((g: any) => g.status === 'completed').length);
+  pendingGradingCount = computed(() => this.gradesList().filter((g: any) => g.status === 'needs_grading').length);
+  annulledCount = computed(() => this.gradesList().filter((g: any) => g.status === 'annulled_by_fraud').length);
+
+  constructor() {
+    afterNextRender(() => {
+      if (!this.grades.isLoading() && !this.grades.hasValue()) {
+        this.grades.reload();
+      }
+    });
+  }
+
+  reload() {
+    this.grades.reload();
+  }
 
   getBadgeLabel(status: string): string {
     const labels: Record<string, string> = {

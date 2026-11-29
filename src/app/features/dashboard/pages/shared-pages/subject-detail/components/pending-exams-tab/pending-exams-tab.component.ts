@@ -1,17 +1,16 @@
-import { Component, input, signal, computed, inject } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common';
+import { Component, input, signal, computed, inject, PLATFORM_ID, afterNextRender } from '@angular/core';
+import { CommonModule, DatePipe, isPlatformBrowser } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { LucideAngularModule, AlertCircle } from 'lucide-angular';
 import { SubjectService } from '../../../../../services/subject.service';
-import { ExamDetail, PendingExams} from '../../../../../models/RESTExamResponse.interface';
-import { ExamService } from '../../../../../services/exam.service';
-import { ExamViewerComponent } from "../../../exam-viewer/exam-viewer.component";
-import { map } from 'rxjs';
+import { PendingExams } from '../../../../../models/RESTExamResponse.interface';
+import { EMPTY, map } from 'rxjs';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-pending-exams-tab',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, LucideAngularModule],
   providers: [DatePipe], // Proveedor para formatear fechas en el HTML
   templateUrl: './pending-exams-tab.component.html'
 })
@@ -21,30 +20,53 @@ export class PendingExamsTabComponent {
 
   private subjectService = inject(SubjectService);
   private router = inject(Router);
+  private platformId = inject(PLATFORM_ID);
+
+  readonly icons = { AlertCircle };
 
   // Estado Modal Anti-fraude
   showAntiFraudModal = signal(false);
   selectedExamId = signal<number | null>(null);
 
-  // Estado Local (Simulado por ahora)
-  exams =  rxResource({
+  // Carga reactiva de exámenes del alumno
+  exams = rxResource({
     params: () => this.subjectId(),
-    stream: () => this.subjectService.getStudentExams(this.subjectId()).pipe(
-      map((response: any) => {
-        if (!response) return [];
-        console.log(response);
-        if (Array.isArray(response)) return response;
-        if (response.results && Array.isArray(response.results)) return response.results;
-        return [];
-      })
-    )
-  })
+    stream: ({ params }) =>
+      isPlatformBrowser(this.platformId)
+        ? this.subjectService.getStudentExams(params).pipe(
+            map((response: any) => {
+              if (!response) return [];
+              if (Array.isArray(response)) return response;
+              if (response.results && Array.isArray(response.results)) return response.results;
+              return [];
+            })
+          )
+        : EMPTY
+  });
+
+  examsList = computed(() =>
+    this.exams.hasValue() ? this.exams.value() : []
+  );
+  isLoading = computed(() => this.exams.isLoading());
+  hasError = computed(() => !!this.exams.error());
 
   // Contadores calculados (Reactivos)
-  availableCount = computed(() => this.exams.value()?.filter((e: any) => e.status === 'available').length || 0);
-  inProgressCount = computed(() => this.exams.value()?.filter((e: any) => e.status === 'in-progress').length || 0);
-  overdueCount = computed(() => this.exams.value()?.filter((e: any) => e.status === 'overdue').length || 0);
-  annulledCount = computed(() => this.exams.value()?.filter((e: any) => e.status === 'annulled').length || 0);
+  availableCount = computed(() => this.examsList().filter((e: any) => e.status === 'available').length);
+  inProgressCount = computed(() => this.examsList().filter((e: any) => e.status === 'in-progress').length);
+  overdueCount = computed(() => this.examsList().filter((e: any) => e.status === 'overdue').length);
+  annulledCount = computed(() => this.examsList().filter((e: any) => e.status === 'annulled').length);
+
+  constructor() {
+    afterNextRender(() => {
+      if (!this.exams.isLoading() && !this.exams.hasValue()) {
+        this.exams.reload();
+      }
+    });
+  }
+
+  reload() {
+    this.exams.reload();
+  }
 
   // --- Helpers para la Vista ---
 
