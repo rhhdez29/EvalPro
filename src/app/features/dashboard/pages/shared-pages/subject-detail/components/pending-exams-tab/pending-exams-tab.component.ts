@@ -27,12 +27,12 @@ export class PendingExamsTabComponent {
   selectedExamId = signal<number | null>(null);
 
   // Carga reactiva de exámenes del alumno
-  exams = rxResource({
+  exams = rxResource<any[], string>({
     params: () => this.subjectId(),
     stream: ({ params }) =>
       isPlatformBrowser(this.platformId)
         ? this.subjectService.getStudentExams(params).pipe(
-            map((response: any) => {
+            map((response: any): any[] => {
               if (!response) return [];
               if (Array.isArray(response)) return response;
               if (response.results && Array.isArray(response.results)) return response.results;

@@ -18,12 +18,12 @@ export class MyGradesTabComponent {
   private subjectService = inject(SubjectService);
   private platformId = inject(PLATFORM_ID);
 
-  grades = rxResource({
+  grades = rxResource<any[], string>({
     params: () => this.subjectId(),
     stream: ({ params }) =>
       isPlatformBrowser(this.platformId)
         ? this.subjectService.getStudentGrades(params).pipe(
-            map((response: any) => {
+            map((response: any): any[] => {
               if (!response) return [];
               if (Array.isArray(response)) return response;
               if (response.results && Array.isArray(response.results)) return response.results;
