@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { catchError, Observable, throwError } from 'rxjs';
 import { environment } from '../../../../environments/environments';
 
@@ -16,18 +16,10 @@ export class StudentService {
 
   private http = inject(HttpClient);
 
-  public registerStudent(data: any): Observable<any>{
-    console.log("Datos del usuario registrado: ", data)
-
-    return this.http.post<any>(`${environment.url_api}/students/`, data)
+  public registerStudent(data: any): Observable<any> {
+    return this.http.post<any>(`${environment.url_api}/students/`, data, httpOptions)
       .pipe(
-        catchError (error => {
-          console.log('Error fetching', error);
-
-          return throwError( //utilizamos el operador catchError de RxJS para manejar los errores que puedan ocurrir durante la solicitud al API, en este caso estamos utilizando el método throwError de RxJS para lanzar un error personalizado, esto nos permite tener un mejor manejo de errores en nuestra aplicación y evitar que se muestren errores genéricos en la consola
-            () => new Error('No se pudo registrar al alumno')
-          )
-        })
+        catchError((err: HttpErrorResponse) => throwError(() => err))
       );
   }
 

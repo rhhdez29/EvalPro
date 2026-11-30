@@ -96,10 +96,14 @@
       </button>
     </div>
     @if (formUtils.isValidField(formStudent,'password')) {
-      <p class="text-xs text-red-500 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
+      <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
         {{ formUtils.getFieldError(formStudent,'password') }}
       </p>
     }
+    <app-password-strength-meter
+      [password]="passwordValue()"
+      [userInputs]="passwordUserInputs()"
+    />
   </div>
 
   <div class="space-y-4 mt-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
@@ -168,8 +172,30 @@
 
   </div>
 
+  @if (serverErrors().length > 0) {
+    <div
+      role="alert"
+      class="mt-5 flex items-start gap-3 p-4 rounded-lg border bg-red-50 border-red-200 text-red-700 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300 text-sm"
+    >
+      <lucide-icon [img]="icons.AlertCircle" class="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5"></lucide-icon>
+      <div class="space-y-1">
+        @if (serverErrors().length === 1) {
+          <p class="font-medium">{{ serverErrors()[0] }}</p>
+        } @else {
+          <p class="font-semibold">No se pudo completar el registro:</p>
+          <ul class="list-disc list-inside space-y-0.5">
+            @for (msg of serverErrors(); track msg) {
+              <li>{{ msg }}</li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  }
+
   <button
     type="submit"
+    [disabled]="modalStatus() === 'cargando'"
     class="w-full py-3 sm:py-3.5 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 font-semibold mt-6 cursor-pointer text-sm sm:text-base"
   >
     Crear Cuenta

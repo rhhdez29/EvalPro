@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { AbstractControl, FormArray, FormGroup, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { ValidatorService2 } from './validator.service';
+import { isNumericOnlyPassword } from './password-strength.utils';
 
 @Injectable({
   providedIn: 'root'
@@ -59,6 +60,14 @@ export class FormUtilsService {
       return isValid ? null : { teacherEmail: true };
     };
 
+  }
+
+  notNumericOnlyPasswordValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const value = control.value;
+      if (typeof value !== 'string' || !value) return null;
+      return isNumericOnlyPassword(value) ? { numericOnlyPassword: true } : null;
+    };
   }
 
   minValue(min: number): ValidatorFn {

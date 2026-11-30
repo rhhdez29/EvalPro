@@ -36,6 +36,8 @@ export class ValidatorService2 {
           return 'La duracion debe ser mayor a 1 hora.';
         case 'passwordMismatch':
           return 'Las contraseñas no coinciden.';
+        case 'numericOnlyPassword':
+          return 'La contraseña no puede ser únicamente numérica.';
       }
     }
     return null;
