@@ -14,16 +14,16 @@ import {
   GraduationCap,
   Clock,
   ArrowUpRight,
-  BarChart2,
-  AlertCircle
+  BarChart2
 } from 'lucide-angular';
 import { StudentService } from '../../../services/student.service';
 import { StudentStatsResponse } from '../../../models/student-stats.interface';
+import { LoadingInformationComponent } from '../../../../../shared/components/loading-information/loading-information.component';
 
 @Component({
   selector: 'app-student-performance',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, RouterLink],
+  imports: [CommonModule, LucideAngularModule, RouterLink, LoadingInformationComponent],
   templateUrl: './student-performance.component.html'
 })
 export class StudentPerformanceComponent {
@@ -40,8 +40,7 @@ export class StudentPerformanceComponent {
     GraduationCap,
     Clock,
     ArrowUpRight,
-    BarChart2,
-    AlertCircle
+    BarChart2
   };
 
   // Carga reactiva con rxResource usando stream
@@ -53,8 +52,6 @@ export class StudentPerformanceComponent {
   stats = computed<StudentStatsResponse | undefined>(() =>
     this.statsResource.hasValue() ? this.statsResource.value() : undefined
   );
-  isLoading = computed(() => this.statsResource.isLoading());
-  hasError = computed(() => !!this.statsResource.error());
 
   constructor() {
     afterNextRender(() => {
@@ -62,9 +59,5 @@ export class StudentPerformanceComponent {
         this.statsResource.reload();
       }
     });
-  }
-
-  reload() {
-    this.statsResource.reload();
   }
 }

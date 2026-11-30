@@ -10,47 +10,16 @@
     </div>
   </div>
 
-  <!-- ESTADO DE CARGA -->
-  @if (isLoading()) {
-    <div class="space-y-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        @for (i of [1, 2, 3, 4]; track i) {
-          <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 animate-pulse space-y-3">
-            <div class="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2"></div>
-            <div class="h-8 bg-gray-200 dark:bg-gray-700 rounded w-3/4"></div>
-            <div class="h-3 bg-gray-100 dark:bg-gray-700/60 rounded w-2/3"></div>
-          </div>
-        }
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 animate-pulse h-64"></div>
-        <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 animate-pulse h-64"></div>
-      </div>
-    </div>
-  }
-
-  <!-- ESTADO DE ERROR -->
-  @else if (hasError()) {
-    <div class="bg-white dark:bg-gray-800 rounded-xl border border-red-200 dark:border-red-900/50 p-8 text-center max-w-xl mx-auto space-y-4">
-      <div class="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto">
-        <lucide-icon [img]="icons.AlertCircle" class="w-6 h-6"></lucide-icon>
-      </div>
-      <h3 class="text-lg font-bold text-gray-900 dark:text-white">No se pudieron cargar tus estadísticas</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-400">
-        Ocurrió un error al obtener tu información académica. Por favor intenta nuevamente.
-      </p>
-      <button
-        (click)="reload()"
-        class="inline-flex items-center gap-2 px-4 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition text-sm font-medium cursor-pointer"
-      >
-        Reintentar
-      </button>
-    </div>
-  }
-
   <!-- CONTENIDO PRINCIPAL -->
-  @else if (stats(); as data) {
-    <!-- KPIS GENERALES -->
+  <loading-information
+    [isLoading]="statsResource.isLoading()"
+    [error]="statsResource.error()"
+    [data]="stats()"
+    [emptyMessage]="'No se encontraron estadísticas de rendimiento.'"
+  >
+    @if (stats(); as data) {
+      <div class="space-y-6">
+        <!-- KPIS GENERALES -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
 
       <!-- KPI 1: Exámenes Completados -->
@@ -251,6 +220,8 @@
 
       </div>
     }
-  }
+      </div>
+    }
+  </loading-information>
 
 </div>

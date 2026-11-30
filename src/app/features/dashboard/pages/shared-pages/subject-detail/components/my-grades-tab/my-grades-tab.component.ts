@@ -1,14 +1,14 @@
 import { Component, input, computed, inject, PLATFORM_ID, afterNextRender } from '@angular/core';
 import { CommonModule, DatePipe, isPlatformBrowser } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { LucideAngularModule, AlertCircle } from 'lucide-angular';
 import { SubjectService } from '../../../../../services/subject.service';
+import { LoadingInformationComponent } from '../../../../../../../shared/components/loading-information/loading-information.component';
 import { EMPTY, map } from 'rxjs';
 
 @Component({
   selector: 'app-my-grades-tab',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule],
+  imports: [CommonModule, LoadingInformationComponent],
   providers: [DatePipe],
   templateUrl: './my-grades-tab.component.html'
 })
@@ -17,8 +17,6 @@ export class MyGradesTabComponent {
 
   private subjectService = inject(SubjectService);
   private platformId = inject(PLATFORM_ID);
-
-  readonly icons = { AlertCircle };
 
   grades = rxResource({
     params: () => this.subjectId(),
@@ -35,11 +33,10 @@ export class MyGradesTabComponent {
         : EMPTY
   });
 
-  gradesList = computed(() =>
-    this.grades.hasValue() ? this.grades.value() : []
+  gradesData = computed(() =>
+    this.grades.hasValue() ? this.grades.value() : undefined
   );
-  isLoading = computed(() => this.grades.isLoading());
-  hasError = computed(() => !!this.grades.error());
+  gradesList = computed(() => this.gradesData() ?? []);
 
   // Contadores
   completedCount = computed(() => this.gradesList().filter((g: any) => g.status === 'completed').length);
@@ -52,10 +49,6 @@ export class MyGradesTabComponent {
         this.grades.reload();
       }
     });
-  }
-
-  reload() {
-    this.grades.reload();
   }
 
   getBadgeLabel(status: string): string {

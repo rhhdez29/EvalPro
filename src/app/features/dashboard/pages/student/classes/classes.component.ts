@@ -7,8 +7,7 @@ import {
   BookOpen,
   Users,
   Calendar,
-  Clock,
-  AlertCircle
+  Clock
 } from 'lucide-angular';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { EMPTY } from 'rxjs';
@@ -16,6 +15,7 @@ import { StudentService } from '../../../services/student.service';
 import { FacadeService } from '../../../../../core/services/facade.service';
 import { Student } from '../../../../../core/models/user.inteface';
 import { PaginationComponent } from '../../../../../shared/components/pagination/pagination.component';
+import { LoadingInformationComponent } from '../../../../../shared/components/loading-information/loading-information.component';
 
 export interface Class {
   id: string;
@@ -32,7 +32,7 @@ const PAGE_SIZE = 10;
 @Component({
   selector: 'app-my-classes',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule, PaginationComponent],
+  imports: [CommonModule, LucideAngularModule, PaginationComponent, LoadingInformationComponent],
   templateUrl: './classes.component.html'
 })
 export class ClassesComponent {
@@ -42,7 +42,7 @@ export class ClassesComponent {
   private facadeService   = inject(FacadeService);
   private platformId      = inject(PLATFORM_ID);
 
-  readonly icons = { BookOpen, Users, Calendar, Clock, AlertCircle };
+  readonly icons = { BookOpen, Users, Calendar, Clock };
 
   // Paginación
   currentPage = signal(1);
@@ -57,10 +57,8 @@ export class ClassesComponent {
   });
 
   classesData = computed(() =>
-    this.classes.hasValue() ? this.classes.value().results : []
+    this.classes.hasValue() ? this.classes.value().results : undefined
   );
-  isLoading = computed(() => this.classes.isLoading());
-  hasError  = computed(() => !!this.classes.error());
 
   // Paginación computed
   totalCount  = computed(() => this.classes.hasValue() ? this.classes.value().count : 0);
@@ -77,10 +75,6 @@ export class ClassesComponent {
         this.classes.reload();
       }
     });
-  }
-
-  reload() {
-    this.classes.reload();
   }
 
   // --- PAGINACIÓN ---

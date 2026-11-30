@@ -1,16 +1,16 @@
 import { Component, input, signal, computed, inject, PLATFORM_ID, afterNextRender } from '@angular/core';
 import { CommonModule, DatePipe, isPlatformBrowser } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { LucideAngularModule, AlertCircle } from 'lucide-angular';
 import { SubjectService } from '../../../../../services/subject.service';
 import { PendingExams } from '../../../../../models/RESTExamResponse.interface';
+import { LoadingInformationComponent } from '../../../../../../../shared/components/loading-information/loading-information.component';
 import { EMPTY, map } from 'rxjs';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-pending-exams-tab',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule],
+  imports: [CommonModule, LoadingInformationComponent],
   providers: [DatePipe], // Proveedor para formatear fechas en el HTML
   templateUrl: './pending-exams-tab.component.html'
 })
@@ -21,8 +21,6 @@ export class PendingExamsTabComponent {
   private subjectService = inject(SubjectService);
   private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
-
-  readonly icons = { AlertCircle };
 
   // Estado Modal Anti-fraude
   showAntiFraudModal = signal(false);
@@ -44,11 +42,10 @@ export class PendingExamsTabComponent {
         : EMPTY
   });
 
-  examsList = computed(() =>
-    this.exams.hasValue() ? this.exams.value() : []
+  examsData = computed(() =>
+    this.exams.hasValue() ? this.exams.value() : undefined
   );
-  isLoading = computed(() => this.exams.isLoading());
-  hasError = computed(() => !!this.exams.error());
+  examsList = computed(() => this.examsData() ?? []);
 
   // Contadores calculados (Reactivos)
   availableCount = computed(() => this.examsList().filter((e: any) => e.status === 'available').length);
@@ -62,10 +59,6 @@ export class PendingExamsTabComponent {
         this.exams.reload();
       }
     });
-  }
-
-  reload() {
-    this.exams.reload();
   }
 
   // --- Helpers para la Vista ---
