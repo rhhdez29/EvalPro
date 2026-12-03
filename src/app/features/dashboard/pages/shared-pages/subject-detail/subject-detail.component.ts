@@ -11,6 +11,7 @@ import { SubjectService } from '../../../services/subject.service';
 import { ExamsTabComponent } from "./components/exams-tab/exams-tab.component";
 import { LoadingInformationComponent } from "../../../../../shared/components/loading-information/loading-information.component";
 import { StudentsTabComponent } from "./components/students-tab/students-tab.component";
+import { ResultsTabComponent } from "./components/results-tab/results-tab.component";
 import { PendingExamsTabComponent } from "./components/pending-exams-tab/pending-exams-tab.component";
 import { MyGradesTabComponent } from "./components/my-grades-tab/my-grades-tab.component";
 
@@ -27,6 +28,7 @@ interface Tab {
     ExamsTabComponent,
     LoadingInformationComponent,
     StudentsTabComponent,
+    ResultsTabComponent,
     PendingExamsTabComponent,
     MyGradesTabComponent
 ],

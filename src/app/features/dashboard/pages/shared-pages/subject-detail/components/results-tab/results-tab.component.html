@@ -1,0 +1,206 @@
+<div class="space-y-6">
+  <!-- Encabezado y leyenda de estados -->
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+    <div>
+      <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100">Matriz de Resultados</h2>
+      <p class="text-gray-600 text-xs sm:text-sm mt-1 dark:text-gray-400">
+        Visualiza las calificaciones de cada alumno por examen publicado. Haz clic en cualquier examen o celda para ver el detalle individual.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-medium border bg-green-50 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-800">
+        <lucide-icon [img]="icons.CheckCircle2" class="w-3.5 h-3.5"></lucide-icon>
+        Calificado
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-medium border bg-red-100 text-red-700 border-red-300 dark:bg-red-900/30 dark:text-red-300 dark:border-red-700">
+        <lucide-icon [img]="icons.AlertTriangle" class="w-3.5 h-3.5"></lucide-icon>
+        Fraude (0)
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-medium border bg-gray-100 text-gray-600 border-gray-300 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600">
+        <lucide-icon [img]="icons.MinusCircle" class="w-3.5 h-3.5"></lucide-icon>
+        No entregado (0)
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-medium border bg-yellow-100 text-yellow-800 border-yellow-300 dark:bg-yellow-900/30 dark:text-yellow-300 dark:border-yellow-700">
+        <lucide-icon [img]="icons.Clock" class="w-3.5 h-3.5"></lucide-icon>
+        Por revisar
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-medium border bg-blue-100 text-blue-700 border-blue-300 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700">
+        En curso
+      </span>
+    </div>
+  </div>
+
+  <loading-information
+    [isLoading]="matrixResource.isLoading()"
+    [error]="matrixResource.error()"
+    [data]="matrixData()"
+    [emptyMessage]="'No se pudo cargar la matriz de resultados.'"
+  >
+    @if (students().length === 0) {
+      <div class="bg-white dark:bg-gray-800 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 p-8 sm:p-12 text-center">
+        <div class="w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300 flex items-center justify-center mx-auto mb-3">
+          <lucide-icon [img]="icons.Users" class="w-6 h-6"></lucide-icon>
+        </div>
+        <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100">
+          Aún no hay alumnos inscritos en esta materia.
+        </h3>
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+          Inscribe alumnos en la pestaña de Estudiantes para visualizar sus resultados aquí.
+        </p>
+      </div>
+    } @else if (exams().length === 0) {
+      <div class="bg-white dark:bg-gray-800 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 p-8 sm:p-12 text-center">
+        <div class="w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300 flex items-center justify-center mx-auto mb-3">
+          <lucide-icon [img]="icons.FileText" class="w-6 h-6"></lucide-icon>
+        </div>
+        <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100">
+          Aún no hay exámenes publicados en esta materia.
+        </h3>
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+          Los exámenes aparecerán automáticamente como columnas una vez que sean programados o publicados.
+        </p>
+      </div>
+    } @else {
+      <div class="space-y-4">
+        <!-- Buscador -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <lucide-icon [img]="icons.Search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></lucide-icon>
+            <input
+              type="text"
+              placeholder="Buscar alumno por nombre, matrícula o correo..."
+              [value]="searchQuery()"
+              (input)="updateSearchQuery($event)"
+              class="w-full pl-10 pr-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 dark:placeholder-gray-400 text-sm focus:ring-2 focus:ring-yellow-500 focus:border-transparent outline-none transition"
+            />
+          </div>
+          <div class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+            Mostrando <span class="font-semibold text-gray-900 dark:text-gray-100">{{ filteredStudents().length }}</span>
+            de {{ students().length }} alumnos · {{ exams().length }} {{ exams().length === 1 ? 'examen' : 'exámenes' }}
+          </div>
+        </div>
+
+        <!-- Tabla matriz con columna fija -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm">
+          <div class="overflow-x-auto w-full">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead class="bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
+                <tr>
+                  <th
+                    scope="col"
+                    class="sticky left-0 z-20 bg-gray-50 dark:bg-gray-700 px-4 sm:px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-200 border-r border-gray-200 dark:border-gray-600 min-w-[220px] sm:min-w-[260px]"
+                  >
+                    Alumno
+                  </th>
+                  @for (exam of exams(); track exam.id) {
+                    <th
+                      scope="col"
+                      class="px-4 py-3 text-center align-top min-w-[155px] max-w-[210px] border-r last:border-r-0 border-gray-200/70 dark:border-gray-600/70"
+                    >
+                      <button
+                        type="button"
+                        (click)="openExamResults(exam.id)"
+                        [title]="'Ver resultados individuales de ' + exam.title"
+                        class="w-full text-center group cursor-pointer focus:outline-none"
+                      >
+                        <div class="inline-flex items-center justify-center gap-1 font-semibold text-gray-900 dark:text-gray-100 group-hover:text-yellow-600 dark:group-hover:text-yellow-400 transition-colors max-w-full">
+                          <span class="truncate">{{ exam.title }}</span>
+                          <lucide-icon [img]="icons.ExternalLink" class="w-3.5 h-3.5 shrink-0 opacity-60 group-hover:opacity-100"></lucide-icon>
+                        </div>
+                        <div class="mt-1 flex items-center justify-center gap-1.5 text-[11px] font-normal text-gray-500 dark:text-gray-400">
+                          @if (exam.start_date) {
+                            <span>{{ exam.start_date | date: 'dd/MM/yy' }}</span>
+                            <span>·</span>
+                          }
+                          <span class="font-mono">{{ exam.total_score }} pts</span>
+                        </div>
+                      </button>
+                    </th>
+                  }
+                </tr>
+              </thead>
+
+              <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                @for (student of filteredStudents(); track student.student_id) {
+                  <tr class="group hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                    <!-- Columna fija del alumno -->
+                    <td
+                      class="sticky left-0 z-10 bg-white dark:bg-gray-800 group-hover:bg-gray-50 dark:group-hover:bg-gray-700/90 px-4 sm:px-6 py-3.5 border-r border-gray-200 dark:border-gray-700 transition-colors"
+                    >
+                      <div class="font-semibold text-gray-900 dark:text-gray-100 truncate max-w-[230px]" [title]="student.full_name">
+                        {{ student.full_name }}
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                        @if (student.enrollment_id) {
+                          <span class="font-mono text-gray-600 dark:text-gray-300">{{ student.enrollment_id }}</span>
+                          <span>·</span>
+                        }
+                        <span class="truncate max-w-[180px]" [title]="student.email">{{ student.email }}</span>
+                      </div>
+                    </td>
+
+                    <!-- Celdas por examen -->
+                    @for (exam of exams(); track exam.id) {
+                      @let cell = getCellResult(student, exam.id);
+                      <td
+                        (click)="openExamResults(exam.id)"
+                        [title]="'Abrir resultados de ' + exam.title"
+                        class="px-3 py-3 text-center align-middle cursor-pointer hover:bg-yellow-50/70 dark:hover:bg-yellow-500/10 transition-colors border-r last:border-r-0 border-gray-100 dark:border-gray-700/60"
+                      >
+                        @switch (cell.status) {
+                          @case ('completed') {
+                            <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-sm font-bold border bg-green-50 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-800">
+                              {{ cell.score }}
+                            </span>
+                          }
+                          @case ('fraud') {
+                            <div class="inline-flex flex-col items-center gap-1">
+                              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border bg-red-100 text-red-700 border-red-300 dark:bg-red-900/30 dark:text-red-300 dark:border-red-700">
+                                <lucide-icon [img]="icons.AlertTriangle" class="w-3.5 h-3.5 shrink-0"></lucide-icon>
+                                <span>0 · Fraude</span>
+                              </span>
+                            </div>
+                          }
+                          @case ('not_submitted') {
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium border bg-gray-100 text-gray-600 border-gray-300 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600">
+                              <span>0 · No entregado</span>
+                            </span>
+                          }
+                          @case ('needs_grading') {
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-yellow-100 text-yellow-800 border-yellow-300 dark:bg-yellow-900/30 dark:text-yellow-300 dark:border-yellow-700">
+                              <lucide-icon [img]="icons.Clock" class="w-3 h-3 shrink-0"></lucide-icon>
+                              @if (cell.score > 0) {
+                                <span>{{ cell.score }} · Por revisar</span>
+                              } @else {
+                                <span>Por revisar</span>
+                              }
+                            </span>
+                          }
+                          @case ('in_progress') {
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium border bg-blue-100 text-blue-700 border-blue-300 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700">
+                              En curso
+                            </span>
+                          }
+                        }
+                      </td>
+                    }
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td
+                      [attr.colspan]="exams().length + 1"
+                      class="px-6 py-10 text-center text-sm text-gray-500 dark:text-gray-400"
+                    >
+                      No se encontraron alumnos que coincidan con "{{ searchQuery() }}".
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    }
+  </loading-information>
+</div>

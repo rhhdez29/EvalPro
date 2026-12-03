@@ -10,6 +10,7 @@ import { EditSubjectForm, Subject, TeacherStats } from '../models/subject.interf
 import { PaginationResult } from '../models/PaginationResult';
 import { StudentListBySubject } from '../models/student-list-by-subject';
 import { ExamBase, PendingExams } from '../models/RESTExamResponse.interface';
+import { SubjectResultsMatrix } from '../models/subject-results-matrix.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -200,5 +201,23 @@ export class SubjectService {
         return throwError(() => new Error(error));
       })
     )
+  }
+
+  getSubjectResultsMatrix(subjectId: string): Observable<SubjectResultsMatrix> {
+    return this.http.get<SubjectResultsMatrix>(`${this.apiUrl}${subjectId}/results_matrix/`).pipe(
+      catchError((err: HttpErrorResponse) => {
+        let errorMsg = 'Ocurrió un error inesperado al cargar la matriz de resultados.';
+        if (err.error?.error) {
+          errorMsg = err.error.error;
+        } else if (err.error?.detail) {
+          errorMsg = err.error.detail;
+        } else if (err.status === 403) {
+          errorMsg = 'No tienes permiso para ver los resultados de esta materia.';
+        } else if (err.status === 404) {
+          errorMsg = 'No se encontró la materia solicitada.';
+        }
+        return throwError(() => new Error(errorMsg));
+      })
+    );
   }
 }
