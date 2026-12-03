@@ -11,6 +11,7 @@ import { PaginationResult } from '../models/PaginationResult';
 import { StudentListBySubject } from '../models/student-list-by-subject';
 import { ExamBase, PendingExams } from '../models/RESTExamResponse.interface';
 import { SubjectResultsMatrix } from '../models/subject-results-matrix.interface';
+import { BulkEnrollmentResponse } from '../models/bulk-enrollment.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -213,6 +214,24 @@ export class SubjectService {
           errorMsg = err.error.detail;
         } else if (err.status === 403) {
           errorMsg = 'No tienes permiso para ver los resultados de esta materia.';
+        } else if (err.status === 404) {
+          errorMsg = 'No se encontró la materia solicitada.';
+        }
+        return throwError(() => new Error(errorMsg));
+      })
+    );
+  }
+
+  bulkEnrollStudents(subjectId: string, emails: string[]): Observable<BulkEnrollmentResponse> {
+    return this.http.post<BulkEnrollmentResponse>(`${this.apiUrl}${subjectId}/bulk_enroll_students/`, { emails }).pipe(
+      catchError((err: HttpErrorResponse) => {
+        let errorMsg = 'Ocurrió un error inesperado al procesar la inscripción masiva.';
+        if (err.error?.error) {
+          errorMsg = err.error.error;
+        } else if (err.error?.detail) {
+          errorMsg = err.error.detail;
+        } else if (err.status === 403) {
+          errorMsg = 'No tienes permiso para inscribir alumnos en esta materia.';
         } else if (err.status === 404) {
           errorMsg = 'No se encontró la materia solicitada.';
         }

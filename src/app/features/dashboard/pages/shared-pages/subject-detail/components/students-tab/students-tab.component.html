@@ -139,14 +139,136 @@
         <div class="px-4 sm:px-6 py-3.5 bg-gray-50 dark:bg-gray-700/40 border-t border-gray-200 dark:border-gray-700 flex justify-end">
           <button
             type="button"
-            (click)="confirmBulkEnrollment()"
-            class="px-5 sm:px-6 py-2.5 bg-yellow-600 hover:bg-yellow-700 text-white font-medium text-sm rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-2"
+            [disabled]="isBulkEnrolling()"
+            (click)="confirmBulkEnrollment(); fileInput.value = ''"
+            class="px-5 sm:px-6 py-2.5 bg-yellow-600 hover:bg-yellow-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium text-sm rounded-lg shadow-sm transition-colors cursor-pointer flex items-center gap-2"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-            </svg>
-            Confirmar e Inscribir
+            @if (isBulkEnrolling()) {
+              <span class="loading loading-spinner w-4 h-4"></span>
+              <span>Inscribiendo...</span>
+            } @else {
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Confirmar e Inscribir</span>
+            }
           </button>
+        </div>
+      </div>
+    }
+
+    @if (isBulkEnrolling()) {
+      <div class="mt-4 flex flex-col items-center justify-center gap-3 p-6 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/60">
+        <span class="loading loading-spinner text-yellow-600 w-10 h-10 dark:text-yellow-400"></span>
+        <p class="text-sm font-medium text-gray-600 dark:text-gray-300 animate-pulse">
+          Procesando inscripción masiva...
+        </p>
+      </div>
+    }
+
+    @if (bulkError()) {
+      <div
+        role="alert"
+        class="mt-4 flex items-start justify-between gap-3 p-4 rounded-xl border bg-red-50 border-red-200 text-red-700 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300 text-sm"
+      >
+        <div class="flex items-start gap-2.5">
+          <svg class="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <div>
+            <p class="font-semibold">No se pudo completar la inscripción masiva</p>
+            <p class="mt-0.5">{{ bulkError() }}</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          (click)="clearBulkResult()"
+          class="p-1 text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-200 rounded cursor-pointer"
+          title="Cerrar mensaje"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    }
+
+    @if (bulkResult(); as result) {
+      <div class="mt-6 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden bg-white dark:bg-gray-800 shadow-sm">
+        <!-- Cabecera del reporte -->
+        <div class="px-4 sm:px-6 py-4 bg-gray-50 dark:bg-gray-700/60 border-b border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h4 class="font-semibold text-sm sm:text-base text-gray-900 dark:text-gray-100">
+              Resultado de la Inscripción Masiva
+            </h4>
+            @if (result.summary.duplicates_removed > 0) {
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                Se omitieron {{ result.summary.duplicates_removed }} {{ result.summary.duplicates_removed === 1 ? 'correo duplicado' : 'correos duplicados' }} de {{ result.summary.total_received }} recibidos.
+              </p>
+            }
+          </div>
+          <button
+            type="button"
+            (click)="clearBulkResult()"
+            class="self-start sm:self-auto px-3 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 rounded-lg transition-colors cursor-pointer"
+          >
+            Ocultar reporte
+          </button>
+        </div>
+
+        <!-- Resumen numérico -->
+        <div class="p-4 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-3 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+          <div class="p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-750">
+            <p class="text-xs text-gray-500 dark:text-gray-400">Procesados</p>
+            <p class="text-xl font-bold text-gray-900 dark:text-gray-100 mt-0.5">{{ result.summary.total_processed }}</p>
+          </div>
+          <div class="p-3 rounded-lg border border-green-200 dark:border-green-800/70 bg-green-50 dark:bg-green-900/20">
+            <p class="text-xs text-green-700 dark:text-green-300">Inscritos</p>
+            <p class="text-xl font-bold text-green-800 dark:text-green-300 mt-0.5">{{ result.summary.enrolled }}</p>
+          </div>
+          <div class="p-3 rounded-lg border border-blue-200 dark:border-blue-800/70 bg-blue-50 dark:bg-blue-900/20">
+            <p class="text-xs text-blue-700 dark:text-blue-300">Ya inscritos</p>
+            <p class="text-xl font-bold text-blue-800 dark:text-blue-300 mt-0.5">{{ result.summary.already_enrolled }}</p>
+          </div>
+          <div class="p-3 rounded-lg border border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-900/20">
+            <p class="text-xs text-amber-700 dark:text-amber-300">No agregados</p>
+            <p class="text-xl font-bold text-amber-800 dark:text-amber-300 mt-0.5">{{ bulkNotAddedCount() }}</p>
+          </div>
+        </div>
+
+        <!-- Tabla detallada de resultados -->
+        <div class="overflow-x-auto max-h-80 overflow-y-auto">
+          <table class="w-full text-left border-collapse text-sm min-w-[540px]">
+            <thead class="bg-gray-100 dark:bg-gray-700/80 text-gray-600 dark:text-gray-300 text-xs uppercase sticky top-0 z-10">
+              <tr>
+                <th class="py-2.5 px-4 sm:px-6 w-14 font-semibold">#</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Correo Electrónico</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Estado</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Motivo</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+              @for (item of result.results; track item.email; let i = $index) {
+                @let badge = getBulkStatusBadge(item.status);
+                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/40 transition-colors">
+                  <td class="py-2.5 px-4 sm:px-6 text-gray-500 dark:text-gray-400 font-mono text-xs">
+                    {{ i + 1 }}
+                  </td>
+                  <td class="py-2.5 px-4 sm:px-6 text-gray-900 dark:text-gray-100 font-medium break-all">
+                    {{ item.email }}
+                  </td>
+                  <td class="py-2.5 px-4 sm:px-6 whitespace-nowrap">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border {{ badge.classes }}">
+                      {{ badge.label }}
+                    </span>
+                  </td>
+                  <td class="py-2.5 px-4 sm:px-6 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
+                    {{ item.reason }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
         </div>
       </div>
     }

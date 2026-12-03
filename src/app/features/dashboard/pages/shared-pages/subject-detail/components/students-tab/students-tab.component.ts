@@ -1,11 +1,12 @@
 import { Component, input, signal, computed, inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { EMPTY } from 'rxjs';
+import { EMPTY, finalize } from 'rxjs';
 import * as pdfjsLib from 'pdfjs-dist';
 import { SubjectService } from '../../../../../services/subject.service';
 import { AddStudentModalComponent } from "./components/add-student-modal/add-student-modal.component";
 import { StudentListBySubject } from '../../../../../models/student-list-by-subject';
+import { BulkEnrollmentResponse, BulkEnrollmentStatus } from '../../../../../models/bulk-enrollment.interface';
 import { LoadingInformationComponent } from "../../../../../../../shared/components/loading-information/loading-information.component";
 import { LoadingModalComponent } from "../../../../../../../shared/components/loading-modal/loading-modal.component";
 import { PaginationComponent } from '../../../../../../../shared/components/pagination/pagination.component';
@@ -50,11 +51,19 @@ export class StudentsTabComponent {
   isDragging      = signal<boolean>(false);
   extractedEmails = signal<string[]>([]);
   isExtracting    = signal<boolean>(false);
+  isBulkEnrolling = signal<boolean>(false);
+  bulkResult      = signal<BulkEnrollmentResponse | null>(null);
+  bulkError       = signal<string | null>(null);
   searchQuery     = signal<string>('');
   isAddStudentModalOpen = signal<boolean>(false);
   loadingStatus = signal<'oculto' | 'cargando' | 'exito' | 'error'>('oculto');
   loadingMessage1 = signal<string>('');
   loadingMessage2 = signal<string>('');
+
+  bulkNotAddedCount = computed(() => {
+    const summary = this.bulkResult()?.summary;
+    return summary ? summary.not_found + summary.not_eligible + summary.invalid : 0;
+  });
 
   // rxResource reactivo a subjectId + currentPage
   students = rxResource({
@@ -133,6 +142,8 @@ export class StudentsTabComponent {
   async extractEmailsFromPdf(file: File): Promise<void> {
     this.isExtracting.set(true);
     this.extractedEmails.set([]);
+    this.bulkResult.set(null);
+    this.bulkError.set(null);
 
     try {
       const arrayBuffer = await file.arrayBuffer();
@@ -215,6 +226,8 @@ export class StudentsTabComponent {
   removeUploadedFile() {
     this.uploadedFile.set(null);
     this.extractedEmails.set([]);
+    this.bulkResult.set(null);
+    this.bulkError.set(null);
   }
 
   removeExtractedEmail(emailToRemove: string) {
@@ -222,7 +235,69 @@ export class StudentsTabComponent {
   }
 
   confirmBulkEnrollment() {
-    console.log(this.extractedEmails());
+    if (this.isBulkEnrolling() || this.extractedEmails().length === 0) {
+      return;
+    }
+
+    const emailsToEnroll = [...this.extractedEmails()];
+    this.isBulkEnrolling.set(true);
+    this.bulkError.set(null);
+    this.bulkResult.set(null);
+
+    this.subjectService
+      .bulkEnrollStudents(this.subjectId(), emailsToEnroll)
+      .pipe(finalize(() => this.isBulkEnrolling.set(false)))
+      .subscribe({
+        next: (response) => {
+          this.bulkResult.set(response);
+          this.extractedEmails.set([]);
+          this.uploadedFile.set(null);
+
+          if (this.currentPage() !== 1) {
+            this.currentPage.set(1);
+          } else {
+            this.students.reload();
+          }
+        },
+        error: (err) => {
+          this.bulkError.set(err?.message || 'Error al procesar la inscripción masiva.');
+        }
+      });
+  }
+
+  clearBulkResult() {
+    this.bulkResult.set(null);
+    this.bulkError.set(null);
+  }
+
+  getBulkStatusBadge(status: BulkEnrollmentStatus): { label: string; classes: string } {
+    switch (status) {
+      case 'enrolled':
+        return {
+          label: 'Inscrito',
+          classes: 'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-800'
+        };
+      case 'already_enrolled':
+        return {
+          label: 'Ya inscrito',
+          classes: 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800'
+        };
+      case 'not_found':
+        return {
+          label: 'No encontrado',
+          classes: 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800'
+        };
+      case 'not_eligible':
+        return {
+          label: 'No elegible',
+          classes: 'bg-red-100 text-red-800 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800'
+        };
+      case 'invalid':
+        return {
+          label: 'Inválido',
+          classes: 'bg-red-100 text-red-800 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800'
+        };
+    }
   }
 
   updateSearchQuery(event: Event) {
