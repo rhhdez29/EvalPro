@@ -339,7 +339,7 @@ export class ExamViewerComponent implements OnInit, OnDestroy {
     }
 
     if (this.isPreviewMode()) {
-      alert("This is a preview - submission is disabled");
+      alert('Esta es una vista previa: el envío está deshabilitado.');
       return;
     }
 
@@ -454,13 +454,19 @@ export class ExamViewerComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         this.gradingStatusMap.update(map => ({ ...map, [answerId]: 'idle' }));
-        alert('Error saving grade: ' + err.message);
+        alert('Error al guardar la calificación: ' + err.message);
       }
     });
   }
 
   formatQuestionType(type: string): string {
-    return type?.replace('-', ' ') || '';
+    const labels: Record<string, string> = {
+      MCQ: 'Opción Múltiple',
+      TF: 'Verdadero / Falso',
+      MATCH: 'Emparejamiento',
+      CODE: 'Editor de Código',
+    };
+    return labels[type] ?? type?.replace('-', ' ') ?? '';
   }
 
   backPage() {

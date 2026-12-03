@@ -115,7 +115,7 @@ export class SubjectsComponent {
   // Mapeo de iconos para el HTML
   readonly icons = { Plus, BookOpen, Users, FileText, MoreVertical, Edit, Trash2, AlertCircle, Eye };
 
-  messageDelete = '¿Estas seguro de que deseas eliminar esta materia? Esta acción no se puede deshacer.';
+  messageDelete = '¿Estás seguro de que deseas eliminar esta materia? Esta acción no se puede deshacer.';
   private idSubject: number | null = null;
 
   constructor() {
@@ -158,7 +158,7 @@ export class SubjectsComponent {
           this.closeCreateSubjectModal();
           this.modalState.set({
             status: 'exito',
-            title: 'Listo!',
+            title: '¡Listo!',
             subtitle: 'Materia actualizada con éxito'
           });
           setTimeout(() => {
@@ -183,7 +183,7 @@ export class SubjectsComponent {
           this.closeCreateSubjectModal();
           this.modalState.set({
             status: 'exito',
-            title: 'Listo!',
+            title: '¡Listo!',
             subtitle: 'Materia creada con éxito'
           });
           setTimeout(() => {
@@ -220,7 +220,7 @@ export class SubjectsComponent {
       next: () => {
         this.modalState.set({
           status: 'exito',
-          title: 'Listo!',
+          title: '¡Listo!',
           subtitle: 'Materia eliminada con éxito'
         });
         setTimeout(() => {

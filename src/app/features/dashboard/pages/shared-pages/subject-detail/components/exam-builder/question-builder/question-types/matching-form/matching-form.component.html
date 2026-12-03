@@ -2,11 +2,11 @@
 
   <div>
     <label class="block text-sm font-semibold text-gray-900 dark:text-gray-300 mb-2">
-      Instructions <span class="text-red-500">*</span>
+      Instrucciones <span class="text-red-500">*</span>
     </label>
     <textarea
       formControlName="prompt"
-      placeholder="e.g., Match each concept with its correct definition..."
+      placeholder="Ej., Relaciona cada concepto con su definición correcta..."
       rows="3"
       class="w-full px-4 py-2.5 sm:py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent resize-none text-sm sm:text-base"
       [class.border-red-500]="formUtils.isValidField(matchingForm, 'prompt')"
@@ -18,7 +18,7 @@
 
   <div>
     <label class="block text-sm font-semibold text-gray-900 dark:text-gray-300 mb-2">
-      Points <span class="text-red-500">*</span>
+      Puntos <span class="text-red-500">*</span>
     </label>
     <input
       type="number"
@@ -32,14 +32,14 @@
       <p class="text-red-500 text-xs sm:text-sm mt-1">{{ formUtils.getFieldError(matchingForm, 'points') }}</p>
     }
     <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-      Points will be divided equally among all pairs
-      ({{ pairsArray.length }} pairs = {{ (matchingForm.get('points')?.value / pairsArray.length) | number:'1.2-2' }} points each)
+      Los puntos se dividirán equitativamente entre todos los pares
+      ({{ pairsArray.length }} pares = {{ (matchingForm.get('points')?.value / pairsArray.length) | number:'1.2-2' }} puntos cada uno)
     </p>
   </div>
 
   <div formArrayName="pairs">
     <label class="block text-sm font-semibold text-gray-900 dark:text-gray-300 mb-3">
-      Matching Pairs <span class="text-red-500">*</span>
+      Pares para Emparejar <span class="text-red-500">*</span>
     </label>
 
     <div class="space-y-3">
@@ -70,7 +70,7 @@
             <input
               type="text"
               formControlName="left"
-              placeholder="Left item (e.g., Concept)"
+              placeholder="Elemento izquierdo (ej., Concepto)"
               class="w-full px-4 py-2 sm:py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base bg-white"
               [class.border-red-500]="formUtils.isValidFieldInArrayGroup(pairsArray, i, 'left')"
             />
@@ -82,7 +82,7 @@
             <input
               type="text"
               formControlName="right"
-              placeholder="Right item (e.g., Definition)"
+              placeholder="Elemento derecho (ej., Definición)"
               class="w-full px-4 py-2 sm:py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-sm sm:text-base bg-white"
               [class.border-red-500]="formUtils.isValidFieldInArrayGroup(pairsArray, i, 'right')"
             />
@@ -98,7 +98,7 @@
           </button>
         </div>
         @if(formUtils.isValidFieldInArray(pairsArray, i)){
-          <p class="text-red-500 text-xs sm:text-sm">Please fill in all pairs completely.</p>
+          <p class="text-red-500 text-xs sm:text-sm">Por favor completa todos los pares.</p>
         }
       }
     </div>
@@ -109,12 +109,12 @@
       class="mt-3 flex items-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer w-full sm:w-auto justify-center"
     >
       <lucide-icon [img]="icons.Plus" class="w-4 h-4"></lucide-icon>
-      Add Pair
+      Añadir Par
     </button>
   </div>
 
   <div class="bg-gray-50 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 rounded-lg p-3 sm:p-4">
-    <p class="text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-200 mb-3">Live Preview</p>
+    <p class="text-xs sm:text-sm font-semibold text-gray-900 dark:text-gray-200 mb-3">Vista Previa en Vivo</p>
     <div class="space-y-2">
       @for (pair of pairsArray.value; track $index) {
         @if (pair.left && pair.right) {
@@ -143,13 +143,13 @@
       (click)="cancel()"
       class="w-full sm:flex-1 px-5 sm:px-6 py-2.5 sm:py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors font-medium cursor-pointer text-sm sm:text-base text-center"
     >
-      Cancel
+      Cancelar
     </button>
     <button
       type="submit"
       class="w-full sm:flex-1 px-5 sm:px-6 py-2.5 sm:py-3 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors font-medium cursor-pointer text-sm sm:text-base text-center"
     >
-      {{ isEditing() ? 'Update Question' : 'Add Question' }}
+      {{ isEditing() ? 'Actualizar Pregunta' : 'Añadir Pregunta' }}
     </button>
   </div>
 </form>

@@ -28,7 +28,7 @@ export class StudentService {
     return this.http.get<StudentListBySubject>(`${this.apiUrl}students/?email=${email}`)
     .pipe(
       catchError((err: HttpErrorResponse) => {
-        let error = 'Ocurrió un error inesperado al intentar aprobar la solicitud.';
+        let error = 'Ocurrió un error inesperado al buscar al estudiante.';
 
 
         if (err.error && err.error.error) {
@@ -39,7 +39,7 @@ export class StudentService {
           if (err.error.non_field_errors) {
             error = err.error.non_field_errors[0];
           } else {
-            error = 'Ocurrió un error inesperado al intentar aprobar la solicitud.';
+            error = 'Ocurrió un error inesperado al buscar al estudiante.';
           }
         }
         return throwError(() => new Error(error));

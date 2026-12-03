@@ -2,11 +2,11 @@
 
   <div>
     <label class="block text-sm font-semibold text-gray-900 dark:text-gray-300 mb-2">
-      Challenge Description <span class="text-red-500">*</span>
+      Descripción del Desafío <span class="text-red-500">*</span>
     </label>
     <textarea
       formControlName="prompt"
-      placeholder="Describe the programming challenge, requirements, and constraints..."
+      placeholder="Describe el desafío de programación, requisitos y restricciones..."
       rows="4"
       class="w-full px-4 py-2.5 sm:py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent resize-none text-sm sm:text-base"
       [class.border-red-500]="formUtils.isValidField(codeForm, 'prompt')"
@@ -18,7 +18,7 @@
 
   <div>
     <label class="block text-sm font-semibold text-gray-900 dark:text-gray-300 mb-2">
-      Points <span class="text-red-500">*</span>
+      Puntos <span class="text-red-500">*</span>
     </label>
     <input
       type="number"
@@ -38,7 +38,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
         <label class="block text-sm font-semibold text-gray-900 dark:text-gray-300 mb-2">
-          Programming Language <span class="text-red-500">*</span>
+          Lenguaje de Programación <span class="text-red-500">*</span>
         </label>
         <select
           formControlName="language"
@@ -52,7 +52,7 @@
 
       <div>
         <label class="block text-sm font-semibold text-gray-900 dark:text-gray-300 mb-2">
-          Framework (Optional)
+          Framework (Opcional)
         </label>
         <select
           formControlName="framework"
@@ -67,7 +67,7 @@
 
     <div>
       <label class="block text-sm font-semibold text-gray-900 dark:text-gray-300 mb-2">
-        Starter Code (Optional)
+        Código Inicial (Opcional)
       </label>
       <div class="border-2 border-gray-300 dark:border-gray-600 rounded-lg overflow-hidden h-[180px] sm:h-[200px] text-left">
         <ngx-monaco-editor
@@ -78,7 +78,7 @@
         </ngx-monaco-editor>
       </div>
       <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-        This code will be pre-populated in the student's editor
+        Este código aparecerá precargado en el editor del alumno
       </p>
     </div>
 
@@ -90,14 +90,14 @@
       (click)="cancel()"
       class="w-full sm:flex-1 px-5 sm:px-6 py-2.5 sm:py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors font-medium cursor-pointer text-sm sm:text-base text-center"
     >
-      Cancel
+      Cancelar
     </button>
     <button
       type="button"
       (click)="addQuestion()"
       class="w-full sm:flex-1 px-5 sm:px-6 py-2.5 sm:py-3 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors font-medium cursor-pointer text-sm sm:text-base text-center"
     >
-      {{ isEditing() ? 'Update Question' : 'Add Question' }}
+      {{ isEditing() ? 'Actualizar Pregunta' : 'Añadir Pregunta' }}
     </button>
   </div>
 </form>

@@ -62,10 +62,16 @@ export class DashboardLayoutComponent implements OnDestroy {
     const url = this.currentUrl();
 
     if (url.includes('validation')) return 'Validación de Profesores';
-    if (url.includes('subjects')) return 'Gestión de Materias';
+    if (url.includes('teacher/subjects')) return 'Mis Materias';
+    if (url.includes('admin/subjects') || url.includes('subjects')) return 'Gestión de Materias';
+    if (url.includes('users-list')) return 'Usuarios';
+    if (url.includes('teacher/stats')) return 'Estadísticas';
     if (url.includes('classes')) return 'Mis Clases';
+    if (url.includes('performance')) return 'Mi Rendimiento';
+    if (url.includes('subject/')) return 'Detalle de Materia';
+    if (url.includes('exam/') && url.includes('results')) return 'Resultados del Examen';
     if (url.includes('settings')) return 'Configuración';
 
-    return 'Dashboard';
+    return 'Panel Principal';
   });
 }

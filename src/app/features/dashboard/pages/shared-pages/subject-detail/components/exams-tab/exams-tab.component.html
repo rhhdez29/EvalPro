@@ -17,7 +17,7 @@
     [isLoading]="examsResource.isLoading()"
     [error]="examsResource.error()"
     [data]="examsData()"
-    [emptyMessage]="'No hay examenes para esta materia aun.'"
+    [emptyMessage]="'No hay exámenes para esta materia aún.'"
   >
     <div class="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-4">
       @for (exam of examsData() ?? []; track exam.id) {
@@ -29,8 +29,8 @@
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
                   <h3 class="font-bold text-gray-900 text-base sm:text-lg truncate max-w-full dark:text-gray-100">{{ exam.title }}</h3>
 
-                  <span class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs font-medium border capitalize {{ getStatusClasses(exam.status) }}">
-                    {{ exam.status }}
+                  <span class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs font-medium border {{ getStatusClasses(exam.status) }}">
+                    {{ getStatusLabel(exam.status) }}
                   </span>
                 </div>
 
@@ -142,7 +142,7 @@
           <span class="mb-4 text-5xl">📋</span>
           <h3 class="text-lg font-bold text-gray-800 dark:text-gray-200">Aún no hay exámenes creados</h3>
           <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-            No has asignado ningún examen a esta materia. Usa el botón de "Agregar Examen" para crear el primero.
+            No has asignado ningún examen a esta materia. Usa el botón de "Crear Examen" para crear el primero.
           </p>
         </div>
       }

@@ -18,11 +18,11 @@
         <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
           <div class="inline-flex items-center gap-2 bg-white/20 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg border-2 border-white/30 self-start">
             <lucide-icon [img]="icons.Eye" class="w-4 h-4 sm:w-5 sm:h-5"></lucide-icon>
-            <span class="font-bold text-sm sm:text-lg">PREVIEW MODE</span>
+            <span class="font-bold text-sm sm:text-lg">MODO VISTA PREVIA</span>
           </div>
           <div class="sm:border-l-2 sm:border-white/30 sm:pl-4">
-            <p class="text-xs sm:text-sm opacity-90">You are viewing how students will see this exam</p>
-            <p class="text-[11px] sm:text-xs opacity-75">No actions taken here will be saved • This is a visual preview only</p>
+            <p class="text-xs sm:text-sm opacity-90">Estás viendo cómo visualizarán este examen los alumnos</p>
+            <p class="text-[11px] sm:text-xs opacity-75">Ninguna acción realizada aquí se guardará • Esta es solo una vista previa visual</p>
           </div>
         </div>
         <button
@@ -30,7 +30,7 @@
           class="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors border-2 border-white/30 font-medium text-xs sm:text-sm self-end sm:self-auto"
         >
           <lucide-icon [img]="icons.X" class="w-4 h-4 sm:w-5 sm:h-5"></lucide-icon>
-          Exit Preview
+          Salir de Vista Previa
         </button>
       </div>
     </div>
@@ -65,7 +65,7 @@
             <div class="bg-yellow-50 dark:bg-yellow-900/20 border-2 border-yellow-200 dark:border-yellow-700/50 rounded-lg px-4 sm:px-6 py-3 sm:py-4 text-center sm:min-w-[140px] flex sm:flex-col items-center justify-between sm:justify-center">
               <div class="flex items-center justify-center gap-2 sm:mb-1">
                 <lucide-icon [img]="icons.Clock" class="w-4 h-4 sm:w-5 sm:h-5 text-yellow-600 dark:text-yellow-400"></lucide-icon>
-                <span class="text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">Time Remaining</span>
+                <span class="text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300">Tiempo Restante</span>
               </div>
               <div class="text-2xl sm:text-3xl font-bold text-yellow-600 dark:text-yellow-400 font-mono">
                 {{ timeRemaining() }}
@@ -76,15 +76,15 @@
 
         <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-4 sm:pt-6 border-t border-gray-200 dark:border-gray-700">
           <div class="text-center">
-            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-1">Total Questions</p>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-1">Total de Preguntas</p>
             <p class="text-lg sm:text-2xl font-bold text-gray-900 dark:text-gray-100">{{ totalQuestions() }}</p>
           </div>
           <div class="text-center">
-            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-1">Total Points</p>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-1">Puntaje Total</p>
             <p class="text-lg sm:text-2xl font-bold text-gray-900 dark:text-gray-100">{{ examData().total_score }}</p>
           </div>
           <div class="text-center">
-            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-1">Duration</p>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-1">Duración</p>
             <p class="text-lg sm:text-2xl font-bold text-gray-900 dark:text-gray-100">
               {{examData().duration_minutes + ' min'}}
             </p>
@@ -94,9 +94,9 @@
 
       <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6 mb-4 sm:mb-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 mb-4">
-          <h3 class="font-semibold text-gray-900 dark:text-gray-100 text-sm sm:text-base">Question Navigator</h3>
+          <h3 class="font-semibold text-gray-900 dark:text-gray-100 text-sm sm:text-base">Navegador de Preguntas</h3>
           <span class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-            Question {{ currentQuestionIndex() + 1 }} of {{ totalQuestions() }}
+            Pregunta {{ currentQuestionIndex() + 1 }} de {{ totalQuestions() }}
           </span>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -134,15 +134,15 @@
       <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/50 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6 flex items-start gap-3">
         <lucide-icon [img]="icons.AlertCircle" class="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5"></lucide-icon>
         <div>
-          <p class="font-semibold text-blue-900 dark:text-blue-200 text-sm sm:text-base mb-1">Instructions</p>
+          <p class="font-semibold text-blue-900 dark:text-blue-200 text-sm sm:text-base mb-1">Instrucciones</p>
           <ul class="text-xs sm:text-sm text-blue-800 dark:text-blue-300 space-y-1">
-            <li>• Answer all questions to the best of your ability</li>
-            <li>• Use the question navigator or Next/Previous buttons to move between questions</li>
-            <li>• Make sure to save your progress regularly</li>
+            <li>• Responde todas las preguntas lo mejor que puedas</li>
+            <li>• Usa el navegador de preguntas o los botones Anterior y Siguiente para desplazarte</li>
+            <li>• Asegúrate de guardar y verificar tu progreso continuamente</li>
             @if (true) {
-              <li>• Once time runs out, the exam will be automatically submitted</li>
+              <li>• Cuando se termine el tiempo, el examen se enviará automáticamente</li>
             }
-            <li>• Review all your answers before final submission</li>
+            <li>• Revisa todas tus respuestas antes del envío final</li>
           </ul>
         </div>
       </div>
@@ -160,12 +160,12 @@
                   {{ currentQuestion().prompt }}
                 </p>
                 <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-                  <span class="capitalize">
+                  <span>
                     {{ formatQuestionType(currentQuestion().question_type) }}
                   </span>
                   <span>•</span>
                   <span class="font-medium text-yellow-700 dark:text-yellow-400">
-                    {{ currentQuestion().points }} points
+                    {{ currentQuestion().points }} puntos
                   </span>
                 </div>
               </div>
@@ -254,11 +254,11 @@
             [class.dark:hover:bg-gray-600]="currentQuestionIndex() !== 0"
           >
             <lucide-icon [img]="icons.ChevronLeft" class="w-4 h-4 sm:w-5 sm:h-5"></lucide-icon>
-            Previous
+            Anterior
           </button>
 
           <div class="text-center px-1">
-            <p class="text-[11px] sm:text-sm text-gray-600 dark:text-gray-400 mb-0.5 sm:mb-1">Current Question</p>
+            <p class="text-[11px] sm:text-sm text-gray-600 dark:text-gray-400 mb-0.5 sm:mb-1">Pregunta Actual</p>
             <p class="text-sm sm:text-lg font-bold text-gray-900 dark:text-gray-100">
               {{ currentQuestionIndex() + 1 }} / {{ totalQuestions() }}
             </p>
@@ -277,7 +277,7 @@
             [class.text-white]="currentQuestionIndex() !== totalQuestions() - 1"
             [class.hover:bg-yellow-700]="currentQuestionIndex() !== totalQuestions() - 1"
           >
-            Next
+            Siguiente
             <lucide-icon [img]="icons.ChevronRight" class="w-4 h-4 sm:w-5 sm:h-5"></lucide-icon>
           </button>
         </div>
@@ -287,10 +287,10 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p class="font-semibold text-gray-900 dark:text-gray-100 mb-1 text-base sm:text-lg">
-              {{ isGradingMode() ? '¿Terminaste de calificar?' : 'Ready to submit?' }}
+              {{ isGradingMode() ? '¿Terminaste de calificar?' : '¿Listo para enviar?' }}
             </p>
             <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-              {{ isGradingMode() ? 'Puedes volver a los resultados. Las calificaciones se guardan automáticamente.' : 'Please review your answers before submitting. You cannot change answers after submission.' }}
+              {{ isGradingMode() ? 'Puedes volver a los resultados. Las calificaciones se guardan automáticamente.' : 'Revisa tus respuestas antes de enviar. No podrás modificarlas después del envío.' }}
             </p>
           </div>
           @if (isGradingMode()) {
@@ -305,7 +305,7 @@
               (click)="submitExam()"
               class="w-full sm:w-auto px-6 sm:px-8 py-2.5 sm:py-3 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors font-medium text-sm sm:text-base whitespace-nowrap self-stretch sm:self-auto text-center cursor-pointer"
             >
-              Submit Exam
+              Enviar Examen
             </button>
           }
         </div>
@@ -325,7 +325,7 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <div class="flex items-center gap-2 sm:gap-4 min-w-0">
         <span class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 truncate">
-          <span class="hidden sm:inline">Viewing Question:</span>
+          <span class="hidden sm:inline">Viendo Pregunta:</span>
           <span class="sm:hidden">Pregunta:</span>
           <span class="font-semibold text-gray-900 dark:text-gray-100">
             {{ currentQuestionIndex() + 1 }}/{{ totalQuestions() }}

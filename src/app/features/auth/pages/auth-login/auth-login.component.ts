@@ -62,7 +62,7 @@ export class AuthLoginComponent {
     this.facadeService.login(userData.username, userData.password).subscribe({
       next: (response) => {
 
-        this.modalState.set({ status: 'exito', title: '¡Inicio de sesion exitoso!', subtitle: 'Espere un momento...' });
+        this.modalState.set({ status: 'exito', title: '¡Inicio de sesión exitoso!', subtitle: 'Espere un momento...' });
 
         let userData: UserLoginData;
 

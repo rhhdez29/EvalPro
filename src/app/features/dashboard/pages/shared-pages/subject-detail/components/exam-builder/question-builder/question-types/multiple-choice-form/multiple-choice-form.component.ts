@@ -134,14 +134,14 @@ export class MultipleChoiceFormComponent {
     // Validación 1: Al menos una correcta
     const hasCorrectAnswer = formValues.options.some((o: any) => o.is_correct);
     if (!hasCorrectAnswer) {
-      alert('Please mark at least one correct answer.');
+      alert('Por favor marca al menos una respuesta correcta.');
       return;
     }
 
     // Validación 2: Los puntos parciales deben sumar el total
     const totalScore = formValues.points;
     if (Math.abs(this.totalPartialScore - totalScore) > 0.01) {
-      alert(`Partial scores must sum to total score (${totalScore}). Current sum: ${this.totalPartialScore}`);
+      alert(`Los puntos parciales deben sumar el puntaje total (${totalScore}). Suma actual: ${this.totalPartialScore}`);
       return;
     }
 

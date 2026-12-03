@@ -104,7 +104,7 @@ export class CodeEditorViewerComponent {
 
     // Simulación temporal para que no marque error mientras haces el backend
     setTimeout(() => {
-      this.outputConsole.set('Simulación exitosa: Hola Mundo!\n(Conecta tu backend para ejecución real).');
+      this.outputConsole.set('Simulación exitosa: ¡Hola Mundo!\n(Conecta tu backend para ejecución real).');
       this.isExecuting.set(false);
     }, 1500);
   }

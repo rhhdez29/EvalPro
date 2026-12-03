@@ -11,9 +11,9 @@ export class LoadingInformationComponent {
   isLoading = input.required<boolean>();
   error = input<Error | undefined>(undefined);
   data = input.required<any>();
-  emptyMessage = input<string>('No se encontro informacion.')
+  emptyMessage = input<string>('No se encontró información.')
 
-  defaultErrorMsg = 'Ocurrio un problema al obtenner la informacion.'
+  defaultErrorMsg = 'Ocurrió un problema al obtener la información.'
 
   hasValue = computed(() => {
     const val = this.data();

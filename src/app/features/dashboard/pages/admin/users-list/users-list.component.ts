@@ -140,7 +140,7 @@ export class UsersListComponent {
       next: (user) => {
         this.modalState.set({
           status: 'exito',
-          title: 'Listo!',
+          title: '¡Listo!',
           subtitle: 'Usuario eliminado con éxito'
         });
         setTimeout(() => {
@@ -173,7 +173,7 @@ export class UsersListComponent {
       next: (user) => {
         this.modalState.set({
           status: 'exito',
-          title: 'Listo!',
+          title: '¡Listo!',
           subtitle: 'Estado del usuario actualizado con éxito'
         });
         setTimeout(() => {

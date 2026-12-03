@@ -50,7 +50,7 @@ export class FeaturesListComponent {
     {
       icon: Lock,
       title: 'Control de Accesos y Roles (RBAC)',
-      description: 'Arquitectura segura con separación de roles (Administrador, Profesor, Alumno). Los profesores mantienen control absoluto (Ownership) sobre sus materias y exámenes.',
+      description: 'Arquitectura segura con separación de roles (Administrador, Profesor, Alumno). Los profesores mantienen control absoluto sobre sus materias y exámenes.',
       color: 'indigo'
     },
     {

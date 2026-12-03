@@ -123,16 +123,16 @@
 
 <app-warning-modal
   [isOpen]="isApproveModalOpen()"
-  [title]="'Approve Teacher'"
-  [message]="'Are you sure you want to approve this teacher?'"
+  [title]="'Aprobar Maestro'"
+  [message]="'¿Estás seguro de que deseas aprobar a este maestro?'"
   (confirm)="approveTeacher()"
   (cancel)="closeApproveModal()"
 />
 
 <app-warning-modal
   [isOpen]="isRejectModalOpen()"
-  [title]="'Reject Teacher'"
-  [message]="'Are you sure you want to reject this teacher?'"
+  [title]="'Rechazar Maestro'"
+  [message]="'¿Estás seguro de que deseas rechazar a este maestro?'"
   (confirm)="rejectTeacher()"
   (cancel)="closeRejectModal()"
 />

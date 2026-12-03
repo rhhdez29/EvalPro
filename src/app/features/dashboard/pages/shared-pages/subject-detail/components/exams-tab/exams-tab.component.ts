@@ -98,7 +98,7 @@ export class ExamsTabComponent {
   readonly icons = { Plus, Calendar, Clock, MoreVertical, Edit, Trash2, Eye, List, FileText };
 
   private idExam: number | null = null;
-  messageDelete = '¿Estas seguro de que deseas eliminar este examen? Esta acción no se puede deshacer.';
+  messageDelete = '¿Estás seguro de que deseas eliminar este examen? Esta acción no se puede deshacer.';
 
   // --- PAGINACIÓN ---
   onPageChange(page: number): void {
@@ -114,6 +114,16 @@ export class ExamsTabComponent {
       closed: 'bg-red-100 text-red-700 border-red-300',
     };
     return styles[status];
+  }
+
+  getStatusLabel(status: ExamBase['status']): string {
+    const labels: Record<ExamBase['status'], string> = {
+      draft: 'Borrador',
+      scheduled: 'Programado',
+      published: 'Publicado',
+      closed: 'Cerrado',
+    };
+    return labels[status] ?? status;
   }
 
   openCreateExamModal(id: number | null) {

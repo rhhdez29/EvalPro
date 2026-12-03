@@ -77,7 +77,7 @@ export class CodeEditorBuilderComponent {
     { value: 'nodejs', label: 'Node.js' },
     { value: 'ionic', label: 'Ionic' },
     { value: 'flutter', label: 'Flutter' },
-    { value: 'none', label: 'None / Vanilla' },
+    { value: 'none', label: 'Ninguno / Estándar' },
   ];
 
   editorOptions = computed(() => {
@@ -123,15 +123,15 @@ export class CodeEditorBuilderComponent {
 
   private getDefaultStarterCode(lang: string): string {
     const templates: Record<string, string> = {
-      html: '<!DOCTYPE html>\n<html>\n<head>\n  <title>Document</title>\n</head>\n<body>\n  \n</body>\n</html>',
-      css: '/* Write your CSS here */\n\n',
-      javascript: '// Write your JavaScript code here\nfunction solution() {\n  \n}\n',
-      typescript: '// Write your TypeScript code here\nexport class Example{\n  \n}\n',
-      python: '# Write your Python code here\ndef solution():\n    pass\n',
+      html: '<!DOCTYPE html>\n<html>\n<head>\n  <title>Documento</title>\n</head>\n<body>\n  \n</body>\n</html>',
+      css: '/* Escribe tu CSS aquí */\n\n',
+      javascript: '// Escribe tu código JavaScript aquí\nfunction solution() {\n  \n}\n',
+      typescript: '// Escribe tu código TypeScript aquí\nexport class Example{\n  \n}\n',
+      python: '# Escribe tu código Python aquí\ndef solution():\n    pass\n',
       java: 'public class Solution {\n    public static void main(String[] args) {\n        \n    }\n}',
       cpp: '#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}',
-      sql: '-- Write your SQL query here\nSELECT \n',
-      php: '<?php\n// Write your PHP code here\n\n?>',
+      sql: '-- Escribe tu consulta SQL aquí\nSELECT \n',
+      php: '<?php\n// Escribe tu código PHP aquí\n\n?>',
     };
     return templates[lang] || '';
   }

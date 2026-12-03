@@ -120,6 +120,16 @@ export class CreateExamFormComponent {
     this.currentSection.set(section);
   }
 
+  getQuestionTypeLabel(type: string): string {
+    const labels: Record<string, string> = {
+      MCQ: 'Opción Múltiple',
+      TF: 'Verdadero / Falso',
+      MATCH: 'Emparejamiento',
+      CODE: 'Editor de Código',
+    };
+    return labels[type] ?? type;
+  }
+
 
   moveQuestion(index: number, direction: 'up' | 'down'){
     const questions = this.questionsFormArray;

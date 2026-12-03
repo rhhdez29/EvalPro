@@ -138,7 +138,7 @@ export class SubjectManagementComponent {
   departmentsCount = computed(() => new Set(this.subjects().map(s => s.department)).size);
 
   // ---
-  messageDelete = '¿Estas seguro de que deseas eliminar esta materia? Esta acción no se puede deshacer.';
+  messageDelete = '¿Estás seguro de que deseas eliminar esta materia? Esta acción no se puede deshacer.';
   idSubjectToDelete = 0;
 
   modalState = signal<ModalState>({
@@ -234,7 +234,7 @@ export class SubjectManagementComponent {
           this.closeCreateSubjectModal();
           this.modalState.set({
             status: 'exito',
-            title: 'Listo!',
+            title: '¡Listo!',
             subtitle: 'Materia actualizada con éxito'
           });
           setTimeout(() => {
@@ -260,7 +260,7 @@ export class SubjectManagementComponent {
           this.closeCreateSubjectModal();
           this.modalState.set({
             status: 'exito',
-            title: 'Listo!',
+            title: '¡Listo!',
             subtitle: 'Materia creada con éxito'
           });
           setTimeout(() => {

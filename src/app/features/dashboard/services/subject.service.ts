@@ -44,7 +44,7 @@ export class SubjectService {
           if (err.error.non_field_errors) {
             error = err.error.non_field_errors[0];
           } else {
-            error = 'Ocurrió un error inesperado al intentar eliminar la materia.';
+            error = 'Ocurrió un error inesperado al obtener las materias.';
           }
         }
         return throwError(() => new Error(error));
@@ -125,7 +125,7 @@ export class SubjectService {
           if (err.error.non_field_errors) {
             error = err.error.non_field_errors[0];
           } else {
-            error = 'Ocurrió un error inesperado al intentar aprobar la solicitud.';
+            error = 'Ocurrió un error inesperado al intentar agregar el estudiante.';
           }
         }
         return throwError(() => new Error(error));
@@ -153,14 +153,14 @@ export class SubjectService {
     return this.http.get<PaginationResult<StudentListBySubject>>(`${this.apiUrl}${id}/enrolled_students/?page=${page}`)
     .pipe(
       catchError((err: HttpErrorResponse) => {
-        let errorMsg = 'Ocurrio un error inesperado'
+        let errorMsg = 'Ocurrió un error inesperado'
 
         if(err.status === 403){
           errorMsg = 'No tienes permiso para acceder a este recurso'
         }
 
         if(err.status === 404){
-          errorMsg = 'No se encontro el recurso'
+          errorMsg = 'No se encontró el recurso'
         }
 
         return throwError(() => new Error(errorMsg));
@@ -172,7 +172,7 @@ export class SubjectService {
     return this.http.get<PendingExams[]>(`${this.apiUrl}${id}/student_exams/`)
     .pipe(
       catchError((err: HttpErrorResponse) => {
-        let error = 'Ocurrió un error inesperado al intentar aprobar la solicitud.';
+        let error = 'Ocurrió un error inesperado al obtener los exámenes de la materia.';
 
 
         if (err.error && err.error.error) {
@@ -183,7 +183,7 @@ export class SubjectService {
           if (err.error.non_field_errors) {
             error = err.error.non_field_errors[0];
           } else {
-            error = 'Ocurrió un error inesperado al intentar aprobar la solicitud.';
+            error = 'Ocurrió un error inesperado al obtener los exámenes de la materia.';
           }
         }
         return throwError(() => new Error(error));

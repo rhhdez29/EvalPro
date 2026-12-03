@@ -19,14 +19,14 @@ export class ExamService {
     return this.http.get<PaginationResult<ExamSummary>>(this.apiUrl, {params: param})
     .pipe(
       catchError((err: HttpErrorResponse) => {
-        let errorMsg = 'Ocurrio un error inesperado'
+        let errorMsg = 'Ocurrió un error inesperado'
 
         if(err.status === 403){
           errorMsg = 'No tienes permiso para acceder a este recurso'
         }
 
         if(err.status === 404){
-          errorMsg = 'No se encontro el recurso'
+          errorMsg = 'No se encontró el recurso'
         }
 
         return throwError(() => new Error(errorMsg));
@@ -39,14 +39,14 @@ export class ExamService {
     return this.http.post(this.apiUrl, exam)
     .pipe(
       catchError((err: HttpErrorResponse) => {
-        let errorMsg = 'Ocurrio un error inesperado'
+        let errorMsg = 'Ocurrió un error inesperado'
 
         if(err.status === 403){
           errorMsg = 'No tienes permiso para acceder a este recurso'
         }
 
         if(err.status === 404){
-          errorMsg = 'No se encontro el recurso'
+          errorMsg = 'No se encontró el recurso'
         }
 
         return throwError(() => new Error(errorMsg));
@@ -105,14 +105,14 @@ export class ExamService {
     return this.http.put(`${this.apiUrl}${id}/`, exam)
     .pipe(
       catchError((err: HttpErrorResponse) => {
-        let errorMsg = 'Ocurrio un error inesperado'
+        let errorMsg = 'Ocurrió un error inesperado'
 
         if(err.status === 403){
           errorMsg = 'No tienes permiso para acceder a este recurso'
         }
 
         if(err.status === 404){
-          errorMsg = 'No se encontro el recurso'
+          errorMsg = 'No se encontró el recurso'
         }
 
         return throwError(() => new Error(errorMsg));

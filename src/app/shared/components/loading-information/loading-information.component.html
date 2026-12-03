@@ -1,7 +1,7 @@
 @if(isLoading()){
   <div class="w-full h-full min-h-[60vh] flex flex-1 flex-col items-center justify-center space-y-4">
     <span class="loading loading-spinner text-yellow-600 w-12 h-12 dark:text-yellow-400"></span>
-    <p class="text-gray-500 font-medium animate-pulse dark:text-gray-400">Cargando informacion...</p>
+    <p class="text-gray-500 font-medium animate-pulse dark:text-gray-400">Cargando información...</p>
   </div>
 }
 
@@ -10,7 +10,7 @@
     <div class="alert alert-error shadow-sm rounded-xl flex items-start  gap-3 bg-red-50 border-red-200 text-red-900 dark:bg-red-500/10 dark:border-red-500/30 dark:text-red-200" role="alert">
       <lucide-icon [img]="icons.AlertCircle" class="w-6 h-6 shrink-0 "></lucide-icon>
       <div>
-        <h3 class="font-bold">Error de conexion</h3>
+        <h3 class="font-bold">Error de conexión</h3>
         <div class="text-sm">{{error()?.message || defaultErrorMsg}}</div>
       </div>
     </div>

@@ -43,16 +43,16 @@ export class FormSubjectComponent {
   readonly icons = { X, BookOpen, Check };
 
   readonly colorOptions = [
-    { value: 'bg-blue-500', label: 'Blue', hex: '#3b82f6' },
-    { value: 'bg-purple-500', label: 'Purple', hex: '#a855f7' },
-    { value: 'bg-green-500', label: 'Green', hex: '#22c55e' },
-    { value: 'bg-red-500', label: 'Red', hex: '#ef4444' },
-    { value: 'bg-yellow-500', label: 'Yellow', hex: '#eab308' },
-    { value: 'bg-pink-500', label: 'Pink', hex: '#ec4899' },
-    { value: 'bg-indigo-500', label: 'Indigo', hex: '#6366f1' },
-    { value: 'bg-teal-500', label: 'Teal', hex: '#14b8a6' },
-    { value: 'bg-orange-500', label: 'Orange', hex: '#f97316' },
-    { value: 'bg-cyan-500', label: 'Cyan', hex: '#06b6d4' },
+    { value: 'bg-blue-500', label: 'Azul', hex: '#3b82f6' },
+    { value: 'bg-purple-500', label: 'Morado', hex: '#a855f7' },
+    { value: 'bg-green-500', label: 'Verde', hex: '#22c55e' },
+    { value: 'bg-red-500', label: 'Rojo', hex: '#ef4444' },
+    { value: 'bg-yellow-500', label: 'Amarillo', hex: '#eab308' },
+    { value: 'bg-pink-500', label: 'Rosa', hex: '#ec4899' },
+    { value: 'bg-indigo-500', label: 'Índigo', hex: '#6366f1' },
+    { value: 'bg-teal-500', label: 'Turquesa', hex: '#14b8a6' },
+    { value: 'bg-orange-500', label: 'Naranja', hex: '#f97316' },
+    { value: 'bg-cyan-500', label: 'Cian', hex: '#06b6d4' },
   ];
 
   constructor(){
