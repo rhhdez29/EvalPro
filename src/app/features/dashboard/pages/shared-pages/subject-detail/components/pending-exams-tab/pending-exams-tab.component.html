@@ -88,7 +88,7 @@
                   <!-- Icono Calendar -->
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2" ry="2" stroke-width="2"></rect><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 2v4M8 2v4M3 10h18"></path></svg>
                   <span [class.text-red-600]="exam.status === 'overdue'" [class.dark:text-red-400]="exam.status === 'overdue'" [class.font-medium]="exam.status === 'overdue'">
-                    {{ formatRelativeDate(exam.dueDate) }}
+                    {{ formatRelativeDate(exam.dueDate, exam.status) }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1.5 sm:gap-2">

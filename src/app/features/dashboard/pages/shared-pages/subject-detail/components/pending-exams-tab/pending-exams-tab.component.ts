@@ -75,16 +75,33 @@ export class PendingExamsTabComponent {
     return labels[status];
   }
 
-  formatRelativeDate(dateString: string): string {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffTime = date.getTime() - now.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  formatRelativeDate(dateString: string, status?: string, referenceNow: Date = new Date()): string {
+    if (!dateString) return '';
 
-    if (diffDays < 0) return 'Vencido';
-    if (diffDays === 0) return 'Vence hoy';
-    if (diffDays === 1) return 'Vence mañana';
-    return `Vence en ${diffDays} días`;
+    const trimmed = dateString.trim();
+    let dueDate: Date;
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+      const [year, month, day] = trimmed.split('-').map(Number);
+      dueDate = new Date(year, month - 1, day, 23, 59, 59, 999);
+    } else {
+      dueDate = new Date(trimmed);
+    }
+
+    if (Number.isNaN(dueDate.getTime())) return '';
+
+    const MS_PER_DAY = 1000 * 60 * 60 * 24;
+    const dueDayUtc = Date.UTC(dueDate.getFullYear(), dueDate.getMonth(), dueDate.getDate());
+    const todayUtc = Date.UTC(referenceNow.getFullYear(), referenceNow.getMonth(), referenceNow.getDate());
+    const calendarDiffDays = Math.round((dueDayUtc - todayUtc) / MS_PER_DAY);
+    const isPast = dueDate.getTime() < referenceNow.getTime() || status === 'overdue';
+
+    if (calendarDiffDays === -1) return 'Venció ayer';
+    if (calendarDiffDays < -1) return `Venció hace ${Math.abs(calendarDiffDays)} días`;
+    if (calendarDiffDays === 0) return isPast ? 'Venció hoy' : 'Vence hoy';
+    if (status === 'overdue') return 'Vencido';
+    if (calendarDiffDays === 1) return 'Vence mañana';
+    return `Vence en ${calendarDiffDays} días`;
   }
 
   // --- Acciones ---
