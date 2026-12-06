@@ -43,7 +43,12 @@ export class AuthLayoutComponent implements OnInit {
   }
 
   private updateTabState() {
-    this.isLoginTab.set(this.router.url.includes('/login'));
-    this.isVerifyTab.set(this.router.url.includes('/verify-email'));
+    const url = this.router.url;
+    this.isLoginTab.set(url.includes('/login'));
+    this.isVerifyTab.set(
+      url.includes('/verify-email') ||
+        url.includes('/forgot-password') ||
+        url.includes('/reset-password')
+    );
   }
 }

@@ -1,4 +1,14 @@
 <form (ngSubmit)="login()" [formGroup]="formUser">
+  @if (resetSuccess()) {
+    <div
+      role="status"
+      class="mb-5 p-3.5 rounded-lg border bg-green-50 border-green-200 text-green-700 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300 text-xs sm:text-sm flex items-start gap-2.5 animate-in fade-in"
+    >
+      <lucide-icon [img]="icons.CheckCircle" class="w-5 h-5 shrink-0 mt-0.5 text-green-600 dark:text-green-400"></lucide-icon>
+      <span>Tu contraseña se ha restablecido correctamente. Ya puedes iniciar sesión con tu nueva contraseña.</span>
+    </div>
+  }
+
   <div class="space-y-2">
     <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
       Correo Electrónico
@@ -63,7 +73,7 @@
       <input type="checkbox" class="w-4 h-4 text-yellow-600 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 focus:ring-yellow-500 cursor-pointer" />
       <span class="text-gray-600 dark:text-gray-300">Recordarme</span>
     </label>
-    <a href="#" class="text-yellow-600 dark:text-yellow-400 hover:text-yellow-700 dark:hover:text-yellow-300 font-medium">¿Olvidaste tu contraseña?</a>
+    <a routerLink="/auth/forgot-password" class="text-yellow-600 dark:text-yellow-400 hover:text-yellow-700 dark:hover:text-yellow-300 font-medium">¿Olvidaste tu contraseña?</a>
   </div>
 
   <button

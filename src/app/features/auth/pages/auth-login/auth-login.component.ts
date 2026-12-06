@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs/operators';
 import {
   LucideAngularModule,
@@ -26,8 +27,14 @@ export class AuthLoginComponent {
   private facadeService = inject(FacadeService);
   private http = inject(HttpClient);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private fb = inject(FormBuilder);
   formUtils = inject(FormUtilsService);
+
+  private queryParams = toSignal(this.route.queryParamMap, {
+    initialValue: this.route.snapshot.queryParamMap
+  });
+  resetSuccess = computed(() => this.queryParams().get('reset') === 'success');
 
   modalState = signal<ModalState>({ status: 'oculto', title: '', subtitle: '' });
 

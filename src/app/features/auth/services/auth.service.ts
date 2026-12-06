@@ -29,6 +29,27 @@ export interface ChangePasswordResponse {
   token?: string;
 }
 
+export interface PasswordResetRequestPayload {
+  email: string;
+}
+
+export interface PasswordResetVerifyPayload {
+  email: string;
+  otp_code: string;
+}
+
+export interface PasswordResetVerifyResponse {
+  message: string;
+  reset_token: string;
+}
+
+export interface PasswordResetConfirmPayload {
+  email: string;
+  reset_token: string;
+  new_password: string;
+  confirm_password: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -46,5 +67,22 @@ export class AuthService {
 
   public changePassword(payload: ChangePasswordPayload): Observable<ChangePasswordResponse> {
     return this.http.post<ChangePasswordResponse>(`${this.apiUrl}/api/auth/change-password/`, payload);
+  }
+
+  public requestPasswordReset(payload: PasswordResetRequestPayload): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/api/auth/password-reset/request/`, payload);
+  }
+
+  public verifyPasswordResetCode(
+    payload: PasswordResetVerifyPayload
+  ): Observable<PasswordResetVerifyResponse> {
+    return this.http.post<PasswordResetVerifyResponse>(
+      `${this.apiUrl}/api/auth/password-reset/verify/`,
+      payload
+    );
+  }
+
+  public confirmPasswordReset(payload: PasswordResetConfirmPayload): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/api/auth/password-reset/confirm/`, payload);
   }
 }
