@@ -1,22 +1,27 @@
 <div class="p-4 sm:p-6 md:p-8 space-y-6 max-w-4xl dark:bg-gray-900 min-h-full">
 
   <!-- TARJETA 1: INFORMACIÓN PERSONAL -->
-  <div class="bg-white dark:bg-gray-800 dark:text-gray-200 rounded-xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8 shadow-sm transition-colors duration-300">
+  <div
+    class="bg-white dark:bg-gray-800 dark:text-gray-200 rounded-xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8 shadow-sm transition-colors duration-300">
     <div class="flex items-center gap-3.5 pb-6 border-b border-gray-100 dark:border-gray-700">
-      <div class="w-11 h-11 rounded-lg bg-yellow-50 text-yellow-600 dark:bg-yellow-500/10 dark:text-yellow-400 flex items-center justify-center shrink-0">
+      <div
+        class="w-11 h-11 rounded-lg bg-yellow-50 text-yellow-600 dark:bg-yellow-500/10 dark:text-yellow-400 flex items-center justify-center shrink-0">
         <lucide-icon [img]="icons.User" class="w-5 h-5"></lucide-icon>
       </div>
       <div>
         <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">Información Personal</h2>
-        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-300">Datos institucionales asociados a tu cuenta en EvalPro</p>
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-300">Datos institucionales asociados a tu cuenta en
+          EvalPro</p>
       </div>
     </div>
 
     <div class="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
       <!-- Nombre Completo -->
       <div class="space-y-1.5">
-        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Nombre Completo</span>
-        <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 rounded-lg text-sm sm:text-base text-gray-800 dark:text-gray-200 font-medium">
+        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Nombre
+          Completo</span>
+        <div
+          class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 rounded-lg text-sm sm:text-base text-gray-800 dark:text-gray-200 font-medium">
           <lucide-icon [img]="icons.User" class="w-4 h-4 text-gray-400 shrink-0"></lucide-icon>
           <span class="truncate">{{ fullName() }}</span>
         </div>
@@ -24,8 +29,10 @@
 
       <!-- Correo Electrónico -->
       <div class="space-y-1.5">
-        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Correo Electrónico</span>
-        <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 rounded-lg text-sm sm:text-base text-gray-800 dark:text-gray-200 font-medium">
+        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Correo
+          Electrónico</span>
+        <div
+          class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 rounded-lg text-sm sm:text-base text-gray-800 dark:text-gray-200 font-medium">
           <lucide-icon [img]="icons.Mail" class="w-4 h-4 text-gray-400 shrink-0"></lucide-icon>
           <span class="truncate">{{ currentUser()?.email }}</span>
         </div>
@@ -33,13 +40,16 @@
 
       <!-- Rol del Usuario -->
       <div class="space-y-1.5">
-        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Rol de Usuario</span>
-        <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 rounded-lg text-sm sm:text-base">
+        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Rol de
+          Usuario</span>
+        <div
+          class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 rounded-lg text-sm sm:text-base">
           <div class="flex items-center gap-3 text-gray-800 dark:text-gray-200 font-medium">
             <lucide-icon [img]="icons.Shield" class="w-4 h-4 text-gray-400 shrink-0"></lucide-icon>
             <span>{{ roleLabel() }}</span>
           </div>
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-300">
+          <span
+            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800 dark:bg-yellow-500/20 dark:text-yellow-300">
             Activo
           </span>
         </div>
@@ -47,8 +57,10 @@
 
       <!-- Matrícula / ID -->
       <div class="space-y-1.5">
-        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ identifierLabel() }}</span>
-        <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 rounded-lg text-sm sm:text-base text-gray-800 dark:text-gray-200 font-mono font-medium">
+        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{
+          identifierLabel() }}</span>
+        <div
+          class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 rounded-lg text-sm sm:text-base text-gray-800 dark:text-gray-200 font-mono font-medium">
           <lucide-icon [img]="icons.IdCard" class="w-4 h-4 text-gray-400 shrink-0"></lucide-icon>
           <span class="truncate">{{ userIdentifier() }}</span>
         </div>
@@ -56,88 +68,85 @@
 
       <!-- Información Académica Adicional (Facultad / Carrera) -->
       @if (academicInfo(); as info) {
-        <div class="sm:col-span-2 space-y-1.5">
-          <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ info.label }}</span>
-          <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 rounded-lg text-sm sm:text-base text-gray-800 dark:text-gray-200 font-medium">
-            <lucide-icon [img]="icons.Building" class="w-4 h-4 text-gray-400 shrink-0"></lucide-icon>
-            <span class="truncate">{{ info.value }}</span>
-          </div>
+      <div class="sm:col-span-2 space-y-1.5">
+        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ info.label
+          }}</span>
+        <div
+          class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-750 border border-gray-200 dark:border-gray-700 rounded-lg text-sm sm:text-base text-gray-800 dark:text-gray-200 font-medium">
+          <lucide-icon [img]="icons.Building" class="w-4 h-4 text-gray-400 shrink-0"></lucide-icon>
+          <span class="truncate">{{ info.value }}</span>
         </div>
+      </div>
       }
     </div>
   </div>
 
   <!-- TARJETA 2: SEGURIDAD (CAMBIAR CONTRASEÑA) -->
-  <div class="bg-white dark:bg-gray-800 dark:text-gray-200 rounded-xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8 shadow-sm transition-colors duration-300">
+  <div
+    class="bg-white dark:bg-gray-800 dark:text-gray-200 rounded-xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8 shadow-sm transition-colors duration-300">
     <div class="flex items-center gap-3.5 pb-6 border-b border-gray-100 dark:border-gray-700">
-      <div class="w-11 h-11 rounded-lg bg-yellow-50 text-yellow-600 dark:bg-yellow-500/10 dark:text-yellow-400 flex items-center justify-center shrink-0">
+      <div
+        class="w-11 h-11 rounded-lg bg-yellow-50 text-yellow-600 dark:bg-yellow-500/10 dark:text-yellow-400 flex items-center justify-center shrink-0">
         <lucide-icon [img]="icons.Lock" class="w-5 h-5"></lucide-icon>
       </div>
       <div>
         <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">Seguridad</h2>
-        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-300">Actualiza tu contraseña para mantener protegida tu cuenta</p>
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-300">Actualiza tu contraseña para mantener protegida
+          tu cuenta</p>
       </div>
     </div>
 
     <form [formGroup]="passwordForm" (ngSubmit)="onPasswordSubmit()" class="pt-6 space-y-5">
       <!-- Banner de errores del servidor -->
       @if (passwordErrorMessages().length > 0) {
-        <div
-          role="alert"
-          class="flex items-start gap-3 p-4 rounded-lg border bg-red-50 border-red-200 text-red-700 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300 text-sm"
-        >
-          <lucide-icon [img]="icons.AlertCircle" class="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5"></lucide-icon>
-          <div class="space-y-1">
-            @if (passwordErrorMessages().length === 1) {
-              <p class="font-medium">{{ passwordErrorMessages()[0] }}</p>
-            } @else {
-              <p class="font-semibold">No se pudo actualizar la contraseña:</p>
-              <ul class="list-disc list-inside space-y-0.5">
-                @for (msg of passwordErrorMessages(); track msg) {
-                  <li>{{ msg }}</li>
-                }
-              </ul>
+      <div role="alert"
+        class="flex items-start gap-3 p-4 rounded-lg border bg-red-50 border-red-200 text-red-700 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300 text-sm">
+        <lucide-icon [img]="icons.AlertCircle"
+          class="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5"></lucide-icon>
+        <div class="space-y-1">
+          @if (passwordErrorMessages().length === 1) {
+          <p class="font-medium">{{ passwordErrorMessages()[0] }}</p>
+          } @else {
+          <p class="font-semibold">No se pudo actualizar la contraseña:</p>
+          <ul class="list-disc list-inside space-y-0.5">
+            @for (msg of passwordErrorMessages(); track msg) {
+            <li>{{ msg }}</li>
             }
-          </div>
+          </ul>
+          }
         </div>
+      </div>
       }
 
       <!-- Banner de éxito inline -->
       @if (passwordSuccessMessage()) {
-        <div
-          role="status"
-          class="flex items-center gap-3 p-4 rounded-lg border bg-green-50 border-green-200 text-green-700 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300 text-sm"
-        >
-          <lucide-icon [img]="icons.CheckCircle" class="w-5 h-5 text-green-600 dark:text-green-400 shrink-0"></lucide-icon>
-          <p class="font-medium">{{ passwordSuccessMessage() }}</p>
-        </div>
+      <div role="status"
+        class="flex items-center gap-3 p-4 rounded-lg border bg-green-50 border-green-200 text-green-700 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300 text-sm">
+        <lucide-icon [img]="icons.CheckCircle"
+          class="w-5 h-5 text-green-600 dark:text-green-400 shrink-0"></lucide-icon>
+        <p class="font-medium">{{ passwordSuccessMessage() }}</p>
+      </div>
       }
 
       <!-- Contraseña Actual -->
       <div class="space-y-1.5">
         <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Contraseña Actual</label>
         <div class="relative">
-          <lucide-icon [img]="icons.Lock" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></lucide-icon>
-          <input
-            [type]="showCurrentPassword() ? 'text' : 'password'"
-            formControlName="currentPassword"
-            autocomplete="current-password"
-            placeholder="••••••••"
+          <lucide-icon [img]="icons.Lock"
+            class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></lucide-icon>
+          <input [type]="showCurrentPassword() ? 'text' : 'password'" formControlName="currentPassword"
+            autocomplete="current-password" placeholder="••••••••"
             class="w-full pl-10 pr-11 py-2.5 sm:py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white dark:placeholder-gray-400 rounded-lg text-sm sm:text-base outline-none transition focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-            [ngClass]="{ 'border-red-500 dark:border-red-500': formUtils.isValidField(passwordForm, 'currentPassword') }"
-          />
-          <button
-            type="button"
-            (click)="toggleCurrentPassword()"
-            class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer p-1"
-          >
+            [ngClass]="{ 'border-red-500 dark:border-red-500': formUtils.isValidField(passwordForm, 'currentPassword') }" />
+          <button type="button" (click)="toggleCurrentPassword()"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer p-1">
             <lucide-icon [img]="showCurrentPassword() ? icons.EyeOff : icons.Eye" class="w-4 h-4"></lucide-icon>
           </button>
         </div>
         @if (formUtils.isValidField(passwordForm, 'currentPassword')) {
-          <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
-            {{ formUtils.getFieldError(passwordForm, 'currentPassword') }}
-          </p>
+        <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
+          {{ formUtils.getFieldError(passwordForm, 'currentPassword') }}
+        </p>
         }
       </div>
 
@@ -147,31 +156,25 @@
         <div class="space-y-1.5">
           <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Nueva Contraseña</label>
           <div class="relative">
-            <lucide-icon [img]="icons.Key" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></lucide-icon>
-            <input
-              [type]="showNewPassword() ? 'text' : 'password'"
-              formControlName="newPassword"
-              autocomplete="new-password"
-              placeholder="••••••••"
+            <lucide-icon [img]="icons.Key"
+              class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></lucide-icon>
+            <input [type]="showNewPassword() ? 'text' : 'password'" formControlName="newPassword"
+              autocomplete="new-password" placeholder="••••••••"
               class="w-full pl-10 pr-11 py-2.5 sm:py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white dark:placeholder-gray-400 rounded-lg text-sm sm:text-base outline-none transition focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-              [ngClass]="{ 'border-red-500 dark:border-red-500': formUtils.isValidField(passwordForm, 'newPassword') || isNewPasswordSameAsCurrent }"
-            />
-            <button
-              type="button"
-              (click)="toggleNewPassword()"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer p-1"
-            >
+              [ngClass]="{ 'border-red-500 dark:border-red-500': formUtils.isValidField(passwordForm, 'newPassword') || isNewPasswordSameAsCurrent }" />
+            <button type="button" (click)="toggleNewPassword()"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer p-1">
               <lucide-icon [img]="showNewPassword() ? icons.EyeOff : icons.Eye" class="w-4 h-4"></lucide-icon>
             </button>
           </div>
           @if (formUtils.isValidField(passwordForm, 'newPassword')) {
-            <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
-              {{ formUtils.getFieldError(passwordForm, 'newPassword') }}
-            </p>
+          <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
+            {{ formUtils.getFieldError(passwordForm, 'newPassword') }}
+          </p>
           } @else if (isNewPasswordSameAsCurrent) {
-            <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
-              La nueva contraseña debe ser diferente a la contraseña actual.
-            </p>
+          <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
+            La nueva contraseña debe ser diferente a la contraseña actual.
+          </p>
           }
         </div>
 
@@ -179,53 +182,41 @@
         <div class="space-y-1.5">
           <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Confirmar Nueva Contraseña</label>
           <div class="relative">
-            <lucide-icon [img]="icons.Key" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></lucide-icon>
-            <input
-              [type]="showConfirmPassword() ? 'text' : 'password'"
-              formControlName="confirmPassword"
-              autocomplete="new-password"
-              placeholder="••••••••"
+            <lucide-icon [img]="icons.Key"
+              class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></lucide-icon>
+            <input [type]="showConfirmPassword() ? 'text' : 'password'" formControlName="confirmPassword"
+              autocomplete="new-password" placeholder="••••••••"
               class="w-full pl-10 pr-11 py-2.5 sm:py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white dark:placeholder-gray-400 rounded-lg text-sm sm:text-base outline-none transition focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-              [ngClass]="{ 'border-red-500 dark:border-red-500': formUtils.isValidField(passwordForm, 'confirmPassword') || isConfirmPasswordMismatch }"
-            />
-            <button
-              type="button"
-              (click)="toggleConfirmPassword()"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer p-1"
-            >
+              [ngClass]="{ 'border-red-500 dark:border-red-500': formUtils.isValidField(passwordForm, 'confirmPassword') || isConfirmPasswordMismatch }" />
+            <button type="button" (click)="toggleConfirmPassword()"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer p-1">
               <lucide-icon [img]="showConfirmPassword() ? icons.EyeOff : icons.Eye" class="w-4 h-4"></lucide-icon>
             </button>
           </div>
           @if (formUtils.isValidField(passwordForm, 'confirmPassword')) {
-            <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
-              {{ formUtils.getFieldError(passwordForm, 'confirmPassword') }}
-            </p>
+          <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
+            {{ formUtils.getFieldError(passwordForm, 'confirmPassword') }}
+          </p>
           } @else if (isConfirmPasswordMismatch) {
-            <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
-              Las contraseñas no coinciden.
-            </p>
+          <p class="text-xs text-red-500 dark:text-red-400 mt-1 animate-in slide-in-from-top-1 fade-in duration-200">
+            Las contraseñas no coinciden.
+          </p>
           }
         </div>
       </div>
 
       <!-- Indicador de fortaleza de la nueva contraseña -->
-      <app-password-strength-meter
-        [password]="newPasswordValue()"
-        [userInputs]="passwordUserInputs()"
-      />
+      <app-password-strength-meter [password]="newPasswordValue()" [userInputs]="passwordUserInputs()" />
 
       <!-- Botón de Envío -->
       <div class="flex justify-end pt-2">
-        <button
-          type="submit"
-          [disabled]="isChangingPassword()"
-          class="flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 bg-yellow-600 dark:bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 dark:hover:bg-yellow-500 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-yellow-600 dark:disabled:hover:bg-yellow-600 transition-colors font-medium text-sm sm:text-base cursor-pointer shadow-sm hover:shadow"
-        >
+        <button type="submit" [disabled]="isChangingPassword()"
+          class="flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 bg-yellow-600 dark:bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 dark:hover:bg-yellow-500 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-yellow-600 dark:disabled:hover:bg-yellow-600 transition-colors font-medium text-sm sm:text-base cursor-pointer shadow-sm hover:shadow">
           <lucide-icon [img]="icons.Save" class="w-4 h-4"></lucide-icon>
           @if (isChangingPassword()) {
-            <span>Actualizando...</span>
+          <span>Actualizando...</span>
           } @else {
-            <span>Actualizar Contraseña</span>
+          <span>Actualizar Contraseña</span>
           }
         </button>
       </div>
@@ -233,43 +224,43 @@
   </div>
 
   <!-- TARJETA 3: PANTALLA / APARIENCIA -->
-  <div class="bg-white dark:bg-gray-800 dark:text-gray-200 rounded-xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8 shadow-sm transition-colors duration-300">
+  <div
+    class="bg-white dark:bg-gray-800 dark:text-gray-200 rounded-xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8 shadow-sm transition-colors duration-300">
     <div class="flex items-center gap-3.5 pb-6 border-b border-gray-100 dark:border-gray-700">
-      <div class="w-11 h-11 rounded-lg bg-yellow-50 text-yellow-600 dark:bg-yellow-500/10 dark:text-yellow-400 flex items-center justify-center shrink-0">
+      <div
+        class="w-11 h-11 rounded-lg bg-yellow-50 text-yellow-600 dark:bg-yellow-500/10 dark:text-yellow-400 flex items-center justify-center shrink-0">
         <lucide-icon [img]="icons.Moon" class="w-5 h-5"></lucide-icon>
       </div>
       <div>
         <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">Pantalla y Apariencia</h2>
-        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-300">Personaliza la visualización del sistema y las preferencias de idioma</p>
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-300">Personaliza la visualización del sistema y las
+          preferencias de idioma</p>
       </div>
     </div>
 
     <div class="pt-6 space-y-6">
       <!-- Opción Modo Oscuro -->
       @if (canUseDarkMode()) {
-        <div class="flex items-center justify-between gap-4">
-          <div>
-            <div class="font-medium text-gray-900 dark:text-white text-sm sm:text-base">Modo Oscuro</div>
-            <div class="text-xs sm:text-sm text-gray-500 dark:text-gray-300">Activa una paleta con fondo oscuro para descansar la vista</div>
-          </div>
-          <label for="dark-mode-toggle" class="relative inline-flex items-center cursor-pointer shrink-0">
-            <input
-              id="dark-mode-toggle"
-              type="checkbox"
-              class="sr-only peer"
-              aria-label="Activar modo oscuro"
-              [checked]="darkMode()"
-              (change)="toggleDarkMode()"
-            />
-            <div class="w-11 h-6 bg-gray-200 dark:bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-yellow-300 dark:peer-focus:ring-yellow-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-yellow-600"></div>
-          </label>
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <div class="font-medium text-gray-900 dark:text-white text-sm sm:text-base">Modo Oscuro</div>
+          <div class="text-xs sm:text-sm text-gray-500 dark:text-gray-300">Activa una paleta con fondo oscuro para
+            descansar la vista</div>
         </div>
+        <label for="dark-mode-toggle" class="relative inline-flex items-center cursor-pointer shrink-0">
+          <input id="dark-mode-toggle" type="checkbox" class="sr-only peer" aria-label="Activar modo oscuro"
+            [checked]="darkMode()" (change)="toggleDarkMode()" />
+          <div
+            class="w-11 h-6 bg-gray-200 dark:bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-yellow-300 dark:peer-focus:ring-yellow-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-yellow-600">
+          </div>
+        </label>
+      </div>
 
-        <div class="border-t border-gray-100 dark:border-gray-700"></div>
+      <div class="border-t border-gray-100 dark:border-gray-700"></div>
       }
 
       <!-- Selector de Idioma -->
-      <div class="space-y-1.5">
+      <!-- <div class="space-y-1.5">
         <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Idioma de la Plataforma</label>
         <div class="relative max-w-sm">
           <lucide-icon [img]="icons.Globe" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></lucide-icon>
@@ -283,15 +274,11 @@
             }
           </select>
         </div>
-      </div>
+      </div> -->
     </div>
   </div>
 
 </div>
 
 <!-- MODAL DE FEEDBACK VISUAL -->
-<loading-modal
-  [status]="modalStatus()"
-  [message1]="modalMessage1()"
-  [message2]="modalMessage2()"
-></loading-modal>
+<loading-modal [status]="modalStatus()" [message1]="modalMessage1()" [message2]="modalMessage2()"></loading-modal>
