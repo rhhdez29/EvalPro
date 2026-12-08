@@ -93,11 +93,11 @@ export class UsersListComponent {
   hasNext     = computed(() => this.users.hasValue() ? !!this.users.value().next : false);
   hasPrevious = computed(() => this.users.hasValue() ? !!this.users.value().previous : false);
 
-  // Estadísticas (de la página actual)
+  // Estadísticas globales (desde role_counts del backend)
   totalUsers   = computed(() => this.users.hasValue() ? this.users.value().count : 0);
-  adminCount   = computed(() => this.users.hasValue() ? this.users.value().results.filter(u => u.role === 'administrador').length : 0);
-  teacherCount = computed(() => this.users.hasValue() ? this.users.value().results.filter(u => u.role === 'maestro').length : 0);
-  studentCount = computed(() => this.users.hasValue() ? this.users.value().results.filter(u => u.role === 'alumno').length : 0);
+  adminCount   = computed(() => this.users.hasValue() ? (this.users.value().role_counts?.administrador ?? 0) : 0);
+  teacherCount = computed(() => this.users.hasValue() ? (this.users.value().role_counts?.maestro ?? 0) : 0);
+  studentCount = computed(() => this.users.hasValue() ? (this.users.value().role_counts?.alumno ?? 0) : 0);
 
   constructor() {
     afterNextRender(() => {

@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { UserList } from '../models/UserList.interface';
+import { UserList, UsersListResponse } from '../models/UserList.interface';
 import { PaginationResult } from '../models/PaginationResult';
 import { catchError, map, throwError } from 'rxjs';
 import { TeacherValidation } from '../../../core/models/user.inteface';
@@ -18,7 +18,7 @@ export class UsersService {
   pendingTeachersCount = signal<number>(0);
 
   getUsers(page: number = 1) {
-    return this.http.get<PaginationResult<UserList>>(`${this.apiUrl}?page=${page}`);
+    return this.http.get<UsersListResponse>(`${this.apiUrl}?page=${page}`);
   }
 
   getTeacherRequests() {

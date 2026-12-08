@@ -208,6 +208,12 @@
         </div>
       </div>
 
+      <!-- Indicador de fortaleza de la nueva contraseña -->
+      <app-password-strength-meter
+        [password]="newPasswordValue()"
+        [userInputs]="passwordUserInputs()"
+      />
+
       <!-- Botón de Envío -->
       <div class="flex justify-end pt-2">
         <button

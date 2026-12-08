@@ -1,8 +1,9 @@
 import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
-import { finalize } from 'rxjs';
+import { finalize, startWith } from 'rxjs';
 import {
   LucideAngularModule,
   User,
@@ -25,6 +26,8 @@ import {
 import { FacadeService } from '../../../../../core/services/facade.service';
 import { FormUtilsService } from '../../../../../shared/utils/form-utils.service';
 import { LoadingModalComponent } from '../../../../../shared/components/loading-modal/loading-modal.component';
+import { PasswordStrengthMeterComponent } from '../../../../../shared/components/password-strength-meter/password-strength-meter.component';
+import { PasswordUserInputs } from '../../../../../shared/utils/password-strength.utils';
 import { ThemeService } from '../../../../../core/services/theme.service';
 import { AuthService, ChangePasswordPayload } from '../../../../auth/services/auth.service';
 
@@ -35,7 +38,8 @@ import { AuthService, ChangePasswordPayload } from '../../../../auth/services/au
     CommonModule,
     LucideAngularModule,
     ReactiveFormsModule,
-    LoadingModalComponent
+    LoadingModalComponent,
+    PasswordStrengthMeterComponent
   ],
   templateUrl: './settings.component.html'
 })
@@ -150,13 +154,29 @@ export class SettingsComponent implements OnDestroy {
   passwordForm: FormGroup = this.fb.group(
     {
       currentPassword: ['', [Validators.required]],
-      newPassword: ['', [Validators.required, Validators.minLength(8)]],
+      newPassword: ['', [Validators.required, Validators.minLength(8), this.formUtils.notNumericOnlyPasswordValidator()]],
       confirmPassword: ['', [Validators.required, Validators.minLength(8)]]
     },
     {
       validators: [this.passwordsMatchValidator, this.differentPasswordValidator]
     }
   );
+
+  private passwordFormValues = toSignal(
+    this.passwordForm.valueChanges.pipe(startWith(this.passwordForm.getRawValue())),
+    { initialValue: this.passwordForm.getRawValue() }
+  );
+
+  newPasswordValue = computed(() => this.passwordFormValues()?.newPassword ?? '');
+
+  passwordUserInputs = computed<PasswordUserInputs>(() => {
+    const user = this.currentUser();
+    return {
+      firstName: user?.first_name ?? '',
+      lastName: user?.last_name ?? '',
+      email: user?.email ?? '',
+    };
+  });
 
   get isConfirmPasswordMismatch(): boolean {
     const confirmCtrl = this.passwordForm.get('confirmPassword');
